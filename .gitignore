@@ -1,5 +1,5 @@
 # El enunciado original no se redistribuye
-docs/*.pdf
+docs/req/*.pdf
 
 # .NET
 bin/
