@@ -1,0 +1,18 @@
+---
+name: ajustar-plan
+description: Usar cuando se pida ajustar, corregir o aplicar las notas de revisión de un plan existente.
+---
+
+# Ajustar plan
+
+1. Localiza el plan en `docs/plans/`. **Si no existe, no lo redactes:** pide ejecutar
+   `/iniciar-interaccion <requisito>`.
+2. Su estado (última fila de la tabla de versiones) debe ser «Requiere cambios». Con otro estado,
+   dilo y no edites.
+3. Por cada nota: sustituye el texto tachado por el de la nota y elimina la nota. En las de «añadir»,
+   inserta el texto ahí. Las sugerencias solo se aplican si la persona lo pide.
+4. Aplica solo lo marcado. Si ves otro problema, menciónalo sin editarlo.
+5. Añade una fila a la tabla de versiones (versión +0.1, fecha y hora reales, «Borrador», descripción
+   de 4 palabras como máximo).
+6. Regenera el PDF con `python scripts/generar_pdf.py <plan.md>`; si falla, dilo.
+7. Informa lo aplicado y que el siguiente paso es `/revisar-plan <ruta>`.
