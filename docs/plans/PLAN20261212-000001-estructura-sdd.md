@@ -10,7 +10,7 @@ registran decisiones y `CLAUDE.md` obliga a consultar ambos antes de diseñar.
 
 **Tecnologías:** Markdown y Git.
 
-**Especificación:** `docs/specs/2026-12-12-estructura-sdd-adr-design.md`
+**Especificación:** `docs/specs/SPEC20261212-000001-flujo-sdd.md`
 
 ## Restricciones globales
 
