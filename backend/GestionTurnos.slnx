@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="GestionTurnos.IntegrationTest/GestionTurnos.IntegrationTest.csproj" />
+  <Project Path="GestionTurnos.UnitTest/GestionTurnos.UnitTest.csproj" />
+  <Project Path="GestionTurnos/GestionTurnos.csproj" />
+</Solution>
