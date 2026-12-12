@@ -1,0 +1,81 @@
+# Constitución del proyecto
+
+Reglas obligatorias para planificar, codificar, probar y entregar. Si un plan o una skill las
+contradice, manda la constitución.
+
+| Versión | Fecha y hora | Estado | Descripción corta |
+|---|---|---|---|
+| 1.0 | 2026-12-12 15:10 | Borrador | Constitución inicial |
+
+## 1. Alcance y plazo
+
+- Se construye lo que piden [los requisitos](requirements.md), con una dedicación de 6 a 8 horas.
+- Un alcance recortado y explicado vale más que uno grande. Lo que se deja fuera se anota en el README.
+
+## 2. Principios, en orden estricto
+
+Ante un conflicto gana el de número menor.
+
+1. **YAGNI:** no se construye nada que ningún requisito actual pida.
+2. **KISS:** entre dos soluciones que cumplen, la más simple de leer y de cambiar en directo.
+3. **SOLID:** guía el diseño orientado a objetos de lo que sí se construye. No justifica interfaces ni
+   capas «por si acaso».
+
+## 3. Patrones
+
+Un patrón se introduce cuando resuelve un problema presente, que el plan nombra. Una interfaz con una
+sola implementación solo se justifica si aísla algo externo (por ejemplo, una API de terceros).
+
+## 4. Lenguaje ubicuo
+
+- El [glosario](glosario.md) es la única fuente de los términos del negocio.
+- El código expresa el término y la intención: la regla vive en el objeto al que pertenece
+  (`turno.SeSolapaCon(otroTurno)`), no en comparaciones sueltas dentro de un servicio.
+- Términos del negocio en español, sin tildes ni eñes; palabras técnicas en inglés
+  (`TurnoRepository`, `ColaboradorController`).
+- Un término nuevo se añade al glosario antes de usarlo.
+
+## 5. Backend (.NET 9)
+
+- API REST documentada con OpenAPI/Swagger.
+- Tipos de referencia anulables activados; el build no deja advertencias nuevas.
+- E/S asíncrona con `CancellationToken`.
+- Los controladores o endpoints no contienen reglas de negocio.
+- Errores HTTP como `ProblemDetails`, con un mensaje en términos del negocio.
+
+## 6. Frontend (Angular)
+
+- Componentes standalone y formularios reactivos.
+- El acceso HTTP vive en servicios, no en componentes.
+- Funcional y limpio; sin trabajo de diseño visual.
+
+## 7. Pruebas
+
+- Pruebas unitarias para las reglas de negocio y sus casos límite; de integración para la API, la
+  persistencia y la API externa (simulada en su frontera HTTP).
+- Cada prueba se comenta con `// Arrange`, `// Act` y `// Assert`.
+- Cambiar un comportamiento existente exige TDD: prueba en rojo, código en verde, refactor.
+- El nombre de la prueba describe el comportamiento del negocio.
+- Nunca se debilita, omite o borra una prueba para que la compilación pase.
+
+## 8. Errores y fallos externos
+
+- Toda llamada externa tiene tiempo límite y un comportamiento definido cuando falla. El fallo de la
+  API de festivos no puede impedir listar o guardar turnos.
+- Ninguna excepción se silencia sin registrarla.
+
+## 9. Decisiones
+
+Una decisión difícil de revertir se registra en un [ADR](adr/README.md). Si hay dos enfoques válidos y
+no está claro cuál seguir, se pregunta antes de decidir.
+
+## 10. Entrega
+
+- Commits pequeños, en español, con prefijo (`feat:`, `fix:`, `test:`, `docs:`, `chore:`).
+- Sin líneas de coautoría de IA. El README sí declara el uso de IA.
+- Nunca se suben secretos ni archivos `.env`.
+- Nunca se hace push directo a `main`: todo entra por pull request.
+
+## 11. Enmiendas
+
+Cambiar este documento exige un ADR que explique el motivo y una fila nueva en la tabla de versiones.

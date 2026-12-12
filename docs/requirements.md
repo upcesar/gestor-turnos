@@ -1,0 +1,54 @@
+# Requisitos
+
+Fuente: [enunciado original](req/) (fuera de Git). Gestor de turnos de trabajo de colaboradores de
+distintos países, con API REST en .NET 9 e interfaz sencilla en Angular.
+
+## Obligatorios
+
+| Id | Requisito |
+|---|---|
+| R1 | Colaboradores: CRUD con nombre, email y país |
+| R2 | Turnos: CRUD con colaborador, fecha, hora de inicio y hora de fin |
+| R3 | No se pueden crear ni modificar turnos que se solapen para el mismo colaborador |
+| R4 | Importación desde `.xlsx` (por ejemplo, columnas Email, Fecha, HoraInicio, HoraFin): se valida fila a fila y se devuelve un informe con las filas importadas y las fallidas, con el motivo de cada error |
+| R5 | Exportación a Excel de los turnos filtrados por rango de fechas |
+| R6 | Consultar en una API externa (por ejemplo, Nager.Date) los festivos del país de cada colaborador y señalar en el listado los turnos que coinciden con un festivo |
+| R7 | Persistencia en una base de datos relacional, a elección |
+| R8 | El proyecto se levanta con un único comando (`docker-compose up`) |
+| R9 | Documentación de la API con OpenAPI/Swagger |
+| R10 | Pruebas automatizadas, las más relevantes; se valora la calidad más que la cantidad |
+| R11 | README con instrucciones de ejecución, decisiones de diseño y qué se dejó fuera y por qué |
+
+## Frontend
+
+Pantalla de listado de turnos, formulario de alta y edición, y botones de importar y exportar. Sin
+inversión en diseño visual.
+
+## Restricciones
+
+- 7 días de plazo; 6 a 8 horas de dedicación.
+- Repositorio Git (enlace o comprimido) con un historial de commits legible.
+- Declarar en el README las herramientas de IA usadas y para qué. Después habrá que explicar el código.
+- Toda ambigüedad se resuelve con una decisión razonable, documentada en el README.
+
+## Qué se evalúa
+
+Que funcione y cumpla las reglas de negocio, casos límite incluidos; organización y claridad del
+backend; calidad de las pruebas; decisiones justificadas y alcance bien gestionado; manejo de errores y
+de fallos de la API externa; facilidad de ejecución; frontend funcional y limpio. Habrá una revisión de
+30 minutos con algún cambio en directo.
+
+## Ambigüedades
+
+| Id | Cuestión | Estado |
+|---|---|---|
+| A1 | ¿Puede un turno cruzar la medianoche? | Abierta |
+| A2 | ¿Se solapan dos turnos contiguos, cuando uno termina al empezar el otro? | Abierta |
+| A3 | ¿En qué zona horaria están la fecha y las horas? | Abierta |
+| A4 | ¿Coincide con un festivo según la fecha de inicio o cualquier fecha que toque? | Abierta |
+| A5 | ¿La importación es parcial o todo o nada? | Abierta |
+| A6 | ¿Qué pasa con solapes entre filas del mismo archivo? | Abierta |
+| A7 | ¿El email es único? ¿Qué pasa con un email desconocido al importar? | Abierta |
+| A8 | ¿Se puede borrar un colaborador con turnos? | Abierta |
+| A9 | ¿Qué muestra el listado si falla la API de festivos? | Abierta |
+| A10 | ¿Son inclusivos los límites del rango de exportación? ¿Se puede exportar sin rango? | Abierta |
