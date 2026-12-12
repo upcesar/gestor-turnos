@@ -4,6 +4,7 @@
 |---|---|---|---|
 | 1.0 | 2026-12-12 | Aprobado | Estructura SDD inicial |
 | 2.0 | 2026-12-12 | Borrador | Flujo con skills |
+| 2.1 | 2026-12-12 | Borrador | Añade lenguaje ubicuo |
 
 ## Intención
 
@@ -16,7 +17,7 @@ puede revisar después. El fin es entregar la prueba y defender las decisiones e
 - **Objetivo:** ocho skills de proyecto que cubran del requisito al pull request.
 - **No objetivo:** escribir código de la aplicación en esta iteración.
 - **Fracaso:** un proceso que consuma las 6–8 horas previstas.
-- Documentos, artefactos y commits en español; identificadores de código en inglés.
+- Documentos, artefactos y commits en español. Nombres en el código: ver «Lenguaje ubicuo».
 - Commits sin coautoría de IA. El README sigue declarando el uso de IA, como exige el enunciado.
 - El PDF del enunciado queda fuera de Git.
 
@@ -59,6 +60,21 @@ cuestionados, archivos a tocar y secuencia de implementación.
 - **Ajuste:** sustituye lo tachado por el texto de la nota, quita la nota y vuelve a «Borrador».
 - **Dudas:** si no está claro qué enfoque seguir, se pregunta y la respuesta queda en un ADR.
 
+## Lenguaje ubicuo
+
+`docs/glosario.md` es la única fuente de los términos del negocio: término, definición, nombre en el
+código y sinónimos que no se usan. Términos iniciales: colaborador, turno, solape, festivo, país,
+importación, informe de importación y exportación.
+
+- **Planificar:** el plan usa los términos del glosario y lista los que añade o cambia. `revisar-plan`
+  marca sinónimos y términos sin definir.
+- **Implementar:** clases, métodos, pruebas, rutas de la API, errores y textos de la interfaz expresan
+  el término y la intención del negocio; por ejemplo, `turno.SeSolapaCon(otroTurno)` en lugar de una
+  comparación de fechas suelta en un servicio.
+- **Término nuevo:** se añade al glosario antes de usarlo en el código.
+- **Nombres en el código (propuesta, por aprobar):** términos del negocio en español, sin tildes ni
+  eñes (`Turno`, `Colaborador`, `Festivo`); palabras técnicas en inglés (`Repository`, `Controller`).
+
 ## ADR
 
 Archivos `docs/adr/ADR-NNN-descripcion-corta.md`, con: estado, fecha, contexto, opciones, decisión,
@@ -68,8 +84,9 @@ consecuencias y cuándo revisarlo. Una decisión aceptada no se reescribe: se re
 ## Documentos de apoyo
 
 - `docs/constitucion.md`: principios en orden estricto (YAGNI, KISS, SOLID), patrones sin
-  sobreingeniería, convenciones de .NET y Angular, idioma y disciplina de pruebas.
+  sobreingeniería, convenciones de .NET y Angular, idioma, lenguaje ubicuo y disciplina de pruebas.
 - `docs/requirements.md`: requisitos R1–R11 y ambigüedades.
+- `docs/glosario.md`: lenguaje ubicuo.
 - `.github/pull_request_template.md`: plantilla de PR.
 - `CLAUDE.md` breve y `README.md` inicial.
 
