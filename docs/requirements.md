@@ -48,7 +48,7 @@ de fallos de la API externa; facilidad de ejecución; frontend funcional y limpi
 | A4 | ¿Coincide con un festivo según la fecha de inicio o cualquier fecha que toque? | Abierta |
 | A5 | ¿La importación es parcial o todo o nada? | Abierta |
 | A6 | ¿Qué pasa con solapes entre filas del mismo archivo? | Abierta |
-| A7 | ¿El email es único? ¿Qué pasa con un email desconocido al importar? | Abierta |
+| A7 | ¿El email es único? ¿Qué pasa con un email desconocido al importar? | Decidida en parte: es único ([ADR 000007](adr/2026.12.12-000007-email-unico-colaborador.md)); el email desconocido sigue abierto |
 | A8 | ¿Se puede borrar un colaborador con turnos? | Abierta |
 | A9 | ¿Qué muestra el listado si falla la API de festivos? | Abierta |
 | A10 | ¿Son inclusivos los límites del rango de exportación? ¿Se puede exportar sin rango? | Abierta |
