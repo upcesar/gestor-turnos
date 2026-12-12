@@ -57,7 +57,7 @@ registran decisiones y `CLAUDE.md` obliga a consultar ambos antes de diseñar.
 
 ### Tarea 2: Registro de ADR
 
-**Archivos:** crear `docs/adr/README.md`, `docs/adr/template.md`, `docs/adr/ADR20261212-001-usar-adr.md`.
+**Archivos:** crear `docs/adr/README.md`, `docs/adr/template.md`, `docs/adr/ADR20261212-000001-usar-adr.md`.
 
 **Consume:** `R1`–`R11`, `A1`–`A10`.
 
@@ -66,7 +66,7 @@ registran decisiones y `CLAUDE.md` obliga a consultar ambos antes de diseñar.
 
 - [ ] **Paso 1: plantilla** con las secciones: Estado, Fecha, Requisitos relacionados, Contexto,
   Opciones consideradas, Decisión, Consecuencias, Cuándo revisarlo.
-- [ ] **Paso 2: ADR20261212-001** «Registrar las decisiones con ADR», estado «Aceptado». Revisarlo si el
+- [ ] **Paso 2: ADR20261212-000001** «Registrar las decisiones con ADR», estado «Aceptado». Revisarlo si el
   registro cuesta más de lo que aporta.
 - [ ] **Paso 3: README** con cuándo crear un ADR, numeración, regla de no reescribir decisiones
   aceptadas, índice y pendientes:
