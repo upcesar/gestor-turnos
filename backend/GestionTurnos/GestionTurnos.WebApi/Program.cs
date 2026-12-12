@@ -1,0 +1,26 @@
+using GestionTurnos.Aplicacion;
+using GestionTurnos.Infra;
+using GestionTurnos.WebApi;
+
+// Raíz de composición: el único punto de WebApi que conoce a Infra
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddControllers();
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<ReglasExceptionHandler>();
+builder.Services.AddOpenApi();
+builder.Services.AddInfra();
+builder.Services.AddScoped<ColaboradorService>();
+
+var app = builder.Build();
+
+app.UseExceptionHandler();
+app.UseStatusCodePages();
+app.MapOpenApi();
+app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "Gestor de turnos"));
+app.MapControllers();
+
+await app.Services.AplicarMigracionesAsync();
+await app.RunAsync();
+
+public partial class Program;
