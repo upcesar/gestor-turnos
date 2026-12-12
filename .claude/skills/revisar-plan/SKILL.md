@@ -12,6 +12,9 @@ La revisión **marca** el plan y **fija su estado**. No aplica los cambios: eso 
 El requisito de entrada del plan, `docs/requirements.md`, `docs/constitucion.md`, `docs/glosario.md` y
 los ADR. Sin un plan existente, pide `/iniciar-interaccion`.
 
+Si la persona añade un cambio a la petición, es un requisito más: márcalo en el plan como nota de
+revisión, aunque el plan estuviera aprobado.
+
 ## Qué es un hallazgo
 
 Algo que cambia lo que se va a construir: un requisito del alcance omitido o contradicho, una regla de
@@ -25,6 +28,10 @@ Si hay dos enfoques válidos y no está claro cuál seguir, pregunta antes de fi
 respuesta, crea `docs/adr/{aaaa.MM.dd}-{id}-{descripcion-corta}.md` desde la plantilla y añádelo al
 índice. Si ya hay notas de revisión, el estado es «Requiere cambios» aunque queden preguntas. El plan
 sigue en «Borrador» solo cuando no hay notas y la respuesta decide si se aprueba.
+
+Tampoco se aprueba un plan que depende de una ambigüedad (A…) o una decisión pendiente (P…) sin
+resolver: pregunta. Por cada respuesta crea su ADR, marca la ambigüedad como decidida en
+`docs/requirements.md` y anótala en las decisiones del README.
 
 ## Cómo marcar
 

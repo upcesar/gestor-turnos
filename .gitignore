@@ -13,6 +13,9 @@ dist/
 
 # Entorno local
 .env
+.env.*
+!.env.example
+appsettings.*.local.json
 *.user
 .vs/
 

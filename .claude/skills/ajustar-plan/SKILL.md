@@ -7,10 +7,11 @@ description: Usar cuando se pida ajustar, corregir o aplicar las notas de revisi
 
 1. Localiza el plan en `docs/plans/`. **Si no existe, no lo redactes:** pide ejecutar
    `/iniciar-interaccion <requisito>`.
-2. Su estado (última fila de la tabla de versiones) debe ser «Requiere cambios». Con otro estado,
-   dilo y no edites.
+2. Su estado (última fila de la tabla de versiones) debe ser «Requiere cambios», o «Aprobado con
+   sugerencias» si la persona dice qué sugerencias aplicar. Con otro caso, dilo y no edites; para
+   cambiar un plan aprobado, pide `/revisar-plan <ruta> <cambio pedido>`.
 3. Por cada nota: sustituye el texto tachado por el de la nota y elimina la nota. En las de «añadir»,
-   inserta el texto ahí. Las sugerencias solo se aplican si la persona lo pide.
+   inserta el texto ahí. Las sugerencias solo se aplican si la persona lo pide; una aplicada se elimina de las marcas.
 4. Aplica solo lo marcado. Si ves otro problema, menciónalo sin editarlo.
 5. Añade una fila a la tabla de versiones (versión +0.1, fecha y hora reales, «Borrador», descripción
    de 4 palabras como máximo).
