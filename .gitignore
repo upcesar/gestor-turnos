@@ -15,3 +15,9 @@ dist/
 .env
 *.user
 .vs/
+
+# Python
+__pycache__/
+
+# Trabajo temporal de agentes
+.superpowers/
