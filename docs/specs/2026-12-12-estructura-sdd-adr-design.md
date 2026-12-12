@@ -46,7 +46,7 @@ puede revisar después. El fin es entregar la prueba y defender las decisiones e
 Estas skills sustituyen al flujo de brainstorming y planes de superpowers para las iteraciones de la
 aplicación.
 
-## El plan (`docs/planes/NNN-nombre-corto/`)
+## El plan (`docs/plans/NNN-nombre-corto/`)
 
 `plan.md` es la fuente, para la IA. `plan.pdf` se genera de él, para personas, y se regenera en cada
 cambio. Contenido: tabla de versiones, resumen ejecutivo, requisitos cubiertos, dependencias, fuera de
@@ -88,7 +88,8 @@ consecuencias y cuándo revisarlo. Una decisión aceptada no se reescribe: se re
 - `docs/requirements.md`: requisitos R1–R11 y ambigüedades.
 - `docs/glosario.md`: lenguaje ubicuo.
 - `.github/pull_request_template.md`: plantilla de PR.
-- `CLAUDE.md` breve y `README.md` inicial.
+- `CLAUDE.md` breve y `README.md` inicial. `CLAUDE.md` fija `docs/specs/` y `docs/plans/` como destino
+  de especificaciones y planes, en lugar de las rutas por defecto de superpowers.
 
 ## Decisiones mías, revisables
 

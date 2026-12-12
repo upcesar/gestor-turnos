@@ -10,7 +10,7 @@ registran decisiones y `CLAUDE.md` obliga a consultar ambos antes de diseñar.
 
 **Tecnologías:** Markdown y Git.
 
-**Especificación:** `docs/superpowers/specs/2026-12-12-estructura-sdd-adr-design.md`
+**Especificación:** `docs/specs/2026-12-12-estructura-sdd-adr-design.md`
 
 ## Restricciones globales
 
@@ -82,10 +82,10 @@ registran decisiones y `CLAUDE.md` obliga a consultar ambos antes de diseñar.
 
 - [ ] **Paso 1: `CLAUDE.md`**, menos de 40 líneas, con este ciclo por iteración:
   1. Leer `docs/requirements.md` y el índice de ADR.
-  2. Especificación en `docs/superpowers/specs/`, que indica los requisitos que cubre y los ADR en los
+  2. Especificación en `docs/specs/`, que indica los requisitos que cubre y los ADR en los
      que se apoya o que cuestiona.
   3. ADR para cada decisión difícil de revertir.
-  4. Plan en `docs/superpowers/plans/` e implementación con TDD.
+  4. Plan en `docs/plans/` e implementación con TDD.
   5. Al cerrar: revisar los «Cuándo revisarlo», y actualizar índice, ambigüedades y README.
 - [ ] **Paso 2: `README.md`** con las secciones: Estado, Cómo ejecutarlo (pendiente; requerirá Docker),
   Decisiones de diseño (enlace a ADR), Fuera de alcance, Uso de IA (Claude Code con las skills de
