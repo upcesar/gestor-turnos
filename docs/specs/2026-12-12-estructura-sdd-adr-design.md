@@ -5,6 +5,7 @@
 | 1.0 | 2026-12-12 | Aprobado | Estructura SDD inicial |
 | 2.0 | 2026-12-12 | Borrador | Flujo con skills |
 | 2.1 | 2026-12-12 | Borrador | Añade lenguaje ubicuo |
+| 2.2 | 2026-12-12 | Borrador | Nueva convención ADR |
 
 ## Intención
 
@@ -77,7 +78,9 @@ importación, informe de importación y exportación.
 
 ## ADR
 
-Archivos `docs/adr/ADR-NNN-descripcion-corta.md`, con: estado, fecha, contexto, opciones, decisión,
+Archivos `docs/adr/ADR{aaaaMMdd-id}-{descripcion-corta}.md`; por ejemplo, `ADR20261212-001-usar-adr.md`. La
+fecha es la de creación y el `id`, un consecutivo de tres dígitos que no se reinicia cada día. Cada ADR
+contiene: estado, fecha, contexto, opciones, decisión,
 consecuencias y cuándo revisarlo. Una decisión aceptada no se reescribe: se reemplaza con otro ADR.
 `iniciar-interaccion` lee los ADR y señala los que la iteración cuestiona.
 
