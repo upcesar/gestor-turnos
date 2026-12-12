@@ -1,0 +1,17 @@
+# El enunciado original no se redistribuye
+docs/*.pdf
+
+# .NET
+bin/
+obj/
+TestResults/
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+
+# Entorno local
+.env
+*.user
+.vs/
