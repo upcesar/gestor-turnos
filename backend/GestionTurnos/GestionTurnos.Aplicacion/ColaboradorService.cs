@@ -42,6 +42,7 @@ public class ColaboradorService(IColaboradorRepository repository)
     {
         var colaborador = await repository.BuscarAsync(id, ct);
         if (colaborador is null) return ColaboradorErrors.NoExiste;
+        if (await repository.TieneTurnosAsync(id, ct)) return ColaboradorErrors.ConTurnos;
 
         repository.Borrar(colaborador);
         return await repository.GuardarAsync(ct);

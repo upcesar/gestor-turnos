@@ -54,6 +54,7 @@ public class ColaboradoresController(ColaboradorService colaboradores) : Control
     [HttpDelete("{id:guid}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict)]
     public async Task<IActionResult> Borrar(Guid id, CancellationToken ct)
     {
         var baja = await colaboradores.BorrarAsync(id, ct);

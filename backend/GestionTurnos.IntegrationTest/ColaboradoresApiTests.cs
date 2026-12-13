@@ -180,6 +180,26 @@ public class ColaboradoresApiTests(ApiFactory api) : IClassFixture<ApiFactory>
     }
 
     [Fact]
+    public async Task Borrar_un_colaborador_con_turnos_devuelve_409_y_conserva_ambos()
+    {
+        // Arrange
+        var creado = await CrearColaborador();
+        var alta = await _cliente.PostAsJsonAsync(
+            "/api/turnos",
+            new TurnoRequest(creado.Id, new DateOnly(2026, 12, 15), new TimeOnly(9, 0), new TimeOnly(14, 0)));
+        alta.EnsureSuccessStatusCode();
+
+        // Act
+        var respuesta = await _cliente.DeleteAsync($"{Ruta}/{creado.Id}");
+
+        // Assert
+        await ComprobarProblema(respuesta, HttpStatusCode.Conflict,
+            "Colaborador con turnos", "No se puede borrar un colaborador con turnos.");
+        Assert.Equal(HttpStatusCode.OK, (await _cliente.GetAsync($"{Ruta}/{creado.Id}")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await _cliente.GetAsync(alta.Headers.Location)).StatusCode);
+    }
+
+    [Fact]
     public async Task Borrar_un_colaborador_que_no_existe_devuelve_404()
     {
         // Arrange

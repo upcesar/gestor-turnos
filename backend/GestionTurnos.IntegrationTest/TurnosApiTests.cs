@@ -270,6 +270,23 @@ public class TurnosApiTests(ApiFactory api) : IClassFixture<ApiFactory>
     }
 
     [Fact]
+    public async Task La_base_de_datos_impide_borrar_un_colaborador_con_turnos()
+    {
+        // Arrange: el turno se crea después de comprobar que no tenía ninguno
+        var colaboradorId = await NuevoColaborador();
+        await CrearTurno(colaboradorId, "09:00", "14:00");
+        await using var scope = api.Services.CreateAsyncScope();
+        var repository = scope.ServiceProvider.GetRequiredService<IColaboradorRepository>();
+        repository.Borrar((await repository.BuscarAsync(colaboradorId, CancellationToken.None))!);
+
+        // Act
+        var resultado = await repository.GuardarAsync(CancellationToken.None);
+
+        // Assert
+        Assert.Equal(ColaboradorErrors.ConTurnos, resultado.Error);
+    }
+
+    [Fact]
     public async Task El_documento_OpenAPI_publica_las_cinco_operaciones_de_turnos()
     {
         // Arrange
