@@ -18,7 +18,7 @@ public class GestionTurnosDbContext(DbContextOptions<GestionTurnosDbContext> opt
             colaborador.Property(c => c.Nombre);
             colaborador.Property(c => c.Email);
             colaborador.Property(c => c.Pais)
-                .HasConversion(pais => pais.Codigo, codigo => new Pais(codigo))
+                .HasConversion(pais => pais.Codigo, codigo => Pais.Crear(codigo).Value)
                 .HasMaxLength(2);
             colaborador.HasIndex(c => c.Email).IsUnique().HasDatabaseName(IndiceEmail);
         });

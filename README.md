@@ -82,6 +82,7 @@ Decididas hasta ahora:
 - PostgreSQL; pruebas de integración con Testcontainers.
 - El email del colaborador es único, sin distinguir mayúsculas.
 - El país es un código ISO de dos letras; solo se valida el formato y se guarda en mayúsculas.
+- Las reglas de negocio incumplidas se devuelven con un `Result` propio, no con excepciones.
 
 ## Fuera de alcance
 

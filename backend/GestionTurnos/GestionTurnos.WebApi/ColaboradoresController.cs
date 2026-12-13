@@ -18,7 +18,9 @@ public class ColaboradoresController(ColaboradorService colaboradores) : Control
     public async Task<ActionResult<ColaboradorResponse>> Consultar(Guid id, CancellationToken ct)
     {
         var colaborador = await colaboradores.BuscarAsync(id, ct);
-        return colaborador is null ? NotFound() : ColaboradorResponse.Desde(colaborador);
+        return colaborador is null
+            ? this.Problema(ColaboradorErrors.NoExiste)
+            : ColaboradorResponse.Desde(colaborador);
     }
 
     [HttpPost]
@@ -27,11 +29,12 @@ public class ColaboradoresController(ColaboradorService colaboradores) : Control
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict)]
     public async Task<ActionResult<ColaboradorResponse>> Crear(ColaboradorRequest request, CancellationToken ct)
     {
-        var colaborador = await colaboradores.CrearAsync(
+        var alta = await colaboradores.CrearAsync(
             request.Nombre ?? "", request.Email ?? "", request.Pais ?? "", ct);
 
-        return CreatedAtAction(nameof(Consultar), new { id = colaborador.Id },
-            ColaboradorResponse.Desde(colaborador));
+        return alta.IsSuccess
+            ? CreatedAtAction(nameof(Consultar), new { id = alta.Value.Id }, ColaboradorResponse.Desde(alta.Value))
+            : this.Problema(alta.Error!);
     }
 
     [HttpPut("{id:guid}")]
@@ -42,15 +45,18 @@ public class ColaboradoresController(ColaboradorService colaboradores) : Control
     public async Task<ActionResult<ColaboradorResponse>> Modificar(
         Guid id, ColaboradorRequest request, CancellationToken ct)
     {
-        var colaborador = await colaboradores.ModificarAsync(
+        var cambios = await colaboradores.ModificarAsync(
             id, request.Nombre ?? "", request.Email ?? "", request.Pais ?? "", ct);
 
-        return colaborador is null ? NotFound() : ColaboradorResponse.Desde(colaborador);
+        return cambios.IsSuccess ? ColaboradorResponse.Desde(cambios.Value) : this.Problema(cambios.Error!);
     }
 
     [HttpDelete("{id:guid}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> Borrar(Guid id, CancellationToken ct) =>
-        await colaboradores.BorrarAsync(id, ct) ? NoContent() : NotFound();
+    public async Task<IActionResult> Borrar(Guid id, CancellationToken ct)
+    {
+        var baja = await colaboradores.BorrarAsync(id, ct);
+        return baja.IsSuccess ? NoContent() : this.Problema(baja.Error!);
+    }
 }

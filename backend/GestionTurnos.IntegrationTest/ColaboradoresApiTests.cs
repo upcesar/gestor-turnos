@@ -24,6 +24,15 @@ public class ColaboradoresApiTests(ApiFactory api) : IClassFixture<ApiFactory>
         return (await respuesta.Content.ReadFromJsonAsync<ColaboradorResponse>())!;
     }
 
+    private static async Task ComprobarProblema(
+        HttpResponseMessage respuesta, HttpStatusCode estado, string titulo, string detalle)
+    {
+        Assert.Equal(estado, respuesta.StatusCode);
+        Assert.Equal("application/problem+json", respuesta.Content.Headers.ContentType?.MediaType);
+        var problema = await respuesta.Content.ReadFromJsonAsync<ProblemDetails>();
+        Assert.Equal((titulo, detalle), (problema!.Title, problema.Detail));
+    }
+
     [Fact]
     public async Task Crear_un_colaborador_devuelve_201_y_permite_consultarlo()
     {
@@ -62,7 +71,8 @@ public class ColaboradoresApiTests(ApiFactory api) : IClassFixture<ApiFactory>
         var respuesta = await _cliente.GetAsync(ruta);
 
         // Assert
-        Assert.Equal(HttpStatusCode.NotFound, respuesta.StatusCode);
+        await ComprobarProblema(respuesta, HttpStatusCode.NotFound,
+            "No encontrado", "No existe el colaborador.");
     }
 
     [Fact]
@@ -75,9 +85,8 @@ public class ColaboradoresApiTests(ApiFactory api) : IClassFixture<ApiFactory>
         var respuesta = await _cliente.PostAsJsonAsync(Ruta, sinNombre);
 
         // Assert
-        Assert.Equal(HttpStatusCode.BadRequest, respuesta.StatusCode);
-        var problema = await respuesta.Content.ReadFromJsonAsync<ProblemDetails>();
-        Assert.Equal("El nombre del colaborador es obligatorio.", problema!.Detail);
+        await ComprobarProblema(respuesta, HttpStatusCode.BadRequest,
+            "Datos no válidos", "El nombre del colaborador es obligatorio.");
     }
 
     [Fact]
@@ -91,7 +100,8 @@ public class ColaboradoresApiTests(ApiFactory api) : IClassFixture<ApiFactory>
             Ruta, new ColaboradorRequest("Eva", existente.Email.ToUpperInvariant(), "PT"));
 
         // Assert
-        Assert.Equal(HttpStatusCode.Conflict, respuesta.StatusCode);
+        await ComprobarProblema(respuesta, HttpStatusCode.Conflict,
+            "Email ya en uso", $"Ya existe un colaborador con el email {existente.Email}.");
     }
 
     [Fact]
@@ -121,7 +131,8 @@ public class ColaboradoresApiTests(ApiFactory api) : IClassFixture<ApiFactory>
             $"{Ruta}/{creado.Id}", new ColaboradorRequest("Ana", "no-es-un-email", "ES"));
 
         // Assert
-        Assert.Equal(HttpStatusCode.BadRequest, respuesta.StatusCode);
+        await ComprobarProblema(respuesta, HttpStatusCode.BadRequest,
+            "Datos no válidos", "El email del colaborador no es válido.");
     }
 
     [Fact]
@@ -134,7 +145,8 @@ public class ColaboradoresApiTests(ApiFactory api) : IClassFixture<ApiFactory>
         var respuesta = await _cliente.PutAsJsonAsync($"{Ruta}/{Guid.NewGuid()}", cambios);
 
         // Assert
-        Assert.Equal(HttpStatusCode.NotFound, respuesta.StatusCode);
+        await ComprobarProblema(respuesta, HttpStatusCode.NotFound,
+            "No encontrado", "No existe el colaborador.");
     }
 
     [Fact]
@@ -149,7 +161,8 @@ public class ColaboradoresApiTests(ApiFactory api) : IClassFixture<ApiFactory>
             $"{Ruta}/{creado.Id}", new ColaboradorRequest("Ana", otro.Email, "ES"));
 
         // Assert
-        Assert.Equal(HttpStatusCode.Conflict, respuesta.StatusCode);
+        await ComprobarProblema(respuesta, HttpStatusCode.Conflict,
+            "Email ya en uso", $"Ya existe un colaborador con el email {otro.Email}.");
     }
 
     [Fact]
@@ -176,7 +189,8 @@ public class ColaboradoresApiTests(ApiFactory api) : IClassFixture<ApiFactory>
         var respuesta = await _cliente.DeleteAsync(ruta);
 
         // Assert
-        Assert.Equal(HttpStatusCode.NotFound, respuesta.StatusCode);
+        await ComprobarProblema(respuesta, HttpStatusCode.NotFound,
+            "No encontrado", "No existe el colaborador.");
     }
 
     [Fact]
@@ -187,14 +201,14 @@ public class ColaboradoresApiTests(ApiFactory api) : IClassFixture<ApiFactory>
         await CrearColaborador(email);
         await using var scope = api.Services.CreateAsyncScope();
         var repository = scope.ServiceProvider.GetRequiredService<IColaboradorRepository>();
-        repository.Agregar(new Colaborador("Eva", email, "ES"));
+        repository.Agregar(Colaborador.Crear("Eva", email, "ES").Value);
 
         // Act
-        var guardar = () => repository.GuardarAsync(CancellationToken.None);
+        var resultado = await repository.GuardarAsync(CancellationToken.None);
 
-        // Assert: la excepción que la API traduce a 409
-        var error = await Assert.ThrowsAsync<EmailDuplicadoException>(guardar);
-        Assert.Contains(email, error.Message);
+        // Assert: el resultado que la API traduce a 409
+        Assert.Equal(ErrorType.Conflict, resultado.Error?.Type);
+        Assert.Contains(email, resultado.Error!.Message);
     }
 
     [Fact]

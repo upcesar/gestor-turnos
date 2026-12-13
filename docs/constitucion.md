@@ -7,6 +7,7 @@ contradice, manda la constitución.
 |---|---|---|---|
 | 1.0 | 2026-12-12 15:10 | Borrador | Constitución inicial |
 | 1.1 | 2026-12-12 15:50 | Borrador | Separación de conceptos |
+| 1.2 | 2026-12-13 17:44 | Borrador | Result (ADR 000009) |
 
 ## 1. Alcance y plazo
 
@@ -80,6 +81,7 @@ sola implementación solo se justifica si aísla algo externo (por ejemplo, una 
 - Toda llamada externa tiene tiempo límite y un comportamiento definido cuando falla. El fallo de la
   API de festivos no puede impedir listar o guardar turnos.
 - Ninguna excepción se silencia sin registrarla.
+- Una regla de negocio incumplida se devuelve como `Result`; las excepciones son para fallos inesperados.
 
 ## 9. Decisiones
 

@@ -8,42 +8,47 @@ public class ColaboradorService(IColaboradorRepository repository)
 
     public Task<Colaborador?> BuscarAsync(Guid id, CancellationToken ct) => repository.BuscarAsync(id, ct);
 
-    public async Task<Colaborador> CrearAsync(string nombre, string email, string pais, CancellationToken ct)
+    public async Task<Result<Colaborador>> CrearAsync(
+        string nombre, string email, string pais, CancellationToken ct)
     {
-        var colaborador = new Colaborador(nombre, email, pais);
-        await ComprobarEmailLibreAsync(colaborador, ct);
-        repository.Agregar(colaborador);
-        await repository.GuardarAsync(ct);
-        return colaborador;
+        var alta = Colaborador.Crear(nombre, email, pais);
+        if (!alta.IsSuccess) return alta;
+
+        var libre = await ComprobarEmailLibreAsync(alta.Value, ct);
+        if (!libre.IsSuccess) return libre.Error!;
+
+        repository.Agregar(alta.Value);
+        var guardado = await repository.GuardarAsync(ct);
+        return guardado.IsSuccess ? alta : guardado.Error!;
     }
 
-    /// <returns>El colaborador modificado, o <c>null</c> si no existe.</returns>
-    public async Task<Colaborador?> ModificarAsync(
+    public async Task<Result<Colaborador>> ModificarAsync(
         Guid id, string nombre, string email, string pais, CancellationToken ct)
     {
         var colaborador = await repository.BuscarAsync(id, ct);
-        if (colaborador is null) return null;
+        if (colaborador is null) return ColaboradorErrors.NoExiste;
 
-        colaborador.Modificar(nombre, email, pais);
-        await ComprobarEmailLibreAsync(colaborador, ct);
-        await repository.GuardarAsync(ct);
-        return colaborador;
+        var cambios = colaborador.Modificar(nombre, email, pais);
+        if (!cambios.IsSuccess) return cambios.Error!;
+
+        var libre = await ComprobarEmailLibreAsync(colaborador, ct);
+        if (!libre.IsSuccess) return libre.Error!;
+
+        var guardado = await repository.GuardarAsync(ct);
+        return guardado.IsSuccess ? colaborador : guardado.Error!;
     }
 
-    /// <returns><c>false</c> si el colaborador no existe.</returns>
-    public async Task<bool> BorrarAsync(Guid id, CancellationToken ct)
+    public async Task<Result> BorrarAsync(Guid id, CancellationToken ct)
     {
         var colaborador = await repository.BuscarAsync(id, ct);
-        if (colaborador is null) return false;
+        if (colaborador is null) return ColaboradorErrors.NoExiste;
 
         repository.Borrar(colaborador);
-        await repository.GuardarAsync(ct);
-        return true;
+        return await repository.GuardarAsync(ct);
     }
 
-    private async Task ComprobarEmailLibreAsync(Colaborador colaborador, CancellationToken ct)
-    {
-        if (await repository.ExisteEmailAsync(colaborador.Email, colaborador.Id, ct))
-            throw new EmailDuplicadoException(colaborador.Email);
-    }
+    private async Task<Result> ComprobarEmailLibreAsync(Colaborador colaborador, CancellationToken ct) =>
+        await repository.ExisteEmailAsync(colaborador.Email, colaborador.Id, ct)
+            ? ColaboradorErrors.EmailDuplicado(colaborador.Email)
+            : Result.Success();
 }

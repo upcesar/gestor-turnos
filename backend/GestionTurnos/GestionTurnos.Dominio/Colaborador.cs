@@ -5,13 +5,7 @@ namespace GestionTurnos.Dominio;
 /// <summary>Persona con nombre, email y país a la que se asignan turnos.</summary>
 public class Colaborador
 {
-    public Colaborador(string nombre, string email, string pais)
-    {
-        Id = Guid.NewGuid();
-        Modificar(nombre, email, pais);
-    }
-
-    // Constructor para la persistencia
+    // Para Crear y para la persistencia
     private Colaborador() { }
 
     public Guid Id { get; private set; }
@@ -19,30 +13,34 @@ public class Colaborador
     public string Email { get; private set; } = null!;
     public Pais Pais { get; private set; } = null!;
 
-    public void Modificar(string nombre, string email, string pais)
+    public static Result<Colaborador> Crear(string nombre, string email, string pais)
+    {
+        var colaborador = new Colaborador { Id = Guid.NewGuid() };
+        var datos = colaborador.Modificar(nombre, email, pais);
+
+        return datos.IsSuccess ? colaborador : datos.Error!;
+    }
+
+    public Result Modificar(string nombre, string email, string pais)
     {
         // Se valida todo antes de asignar, para no dejar al colaborador a medias
-        var nombreValido = ValidarNombre(nombre);
-        var emailValido = NormalizarEmail(email);
-        var paisValido = new Pais(pais);
+        if (string.IsNullOrWhiteSpace(nombre))
+            return Invalido("El nombre del colaborador es obligatorio.");
 
-        Nombre = nombreValido;
-        Email = emailValido;
-        Pais = paisValido;
+        var emailLimpio = email.Trim();
+        if (!MailAddress.TryCreate(emailLimpio, out var direccion) || direccion.Address != emailLimpio)
+            return Invalido("El email del colaborador no es válido.");
+
+        var paisValido = Pais.Crear(pais);
+        if (!paisValido.IsSuccess)
+            return paisValido.Error!;
+
+        Nombre = nombre.Trim();
+        // ADR 000007: el email se compara sin distinguir mayúsculas
+        Email = emailLimpio.ToLowerInvariant();
+        Pais = paisValido.Value;
+        return Result.Success();
     }
 
-    private static string ValidarNombre(string nombre) =>
-        string.IsNullOrWhiteSpace(nombre)
-            ? throw new DominioException("El nombre del colaborador es obligatorio.")
-            : nombre.Trim();
-
-    // ADR 000007: el email se compara sin distinguir mayúsculas
-    private static string NormalizarEmail(string email)
-    {
-        var limpio = email.Trim();
-        if (!MailAddress.TryCreate(limpio, out var direccion) || direccion.Address != limpio)
-            throw new DominioException("El email del colaborador no es válido.");
-
-        return limpio.ToLowerInvariant();
-    }
+    private static Error Invalido(string mensaje) => new(ErrorType.Validation, mensaje);
 }

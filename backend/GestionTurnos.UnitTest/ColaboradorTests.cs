@@ -10,13 +10,14 @@ public class ColaboradorTests
     public void Un_colaborador_sin_nombre_se_rechaza(string nombre)
     {
         // Arrange
-        Action crear = () => _ = new Colaborador(nombre, "ana@ejemplo.com", "ES");
+        const string email = "ana@ejemplo.com";
 
         // Act
-        var error = Assert.Throws<DominioException>(crear);
+        var resultado = Colaborador.Crear(nombre, email, "ES");
 
         // Assert
-        Assert.Contains("nombre", error.Message);
+        Assert.Equal(ErrorType.Validation, resultado.Error?.Type);
+        Assert.Contains("nombre", resultado.Error!.Message);
     }
 
     [Theory]
@@ -28,13 +29,14 @@ public class ColaboradorTests
     public void Un_colaborador_con_email_no_valido_se_rechaza(string email)
     {
         // Arrange
-        Action crear = () => _ = new Colaborador("Ana", email, "ES");
+        const string nombre = "Ana";
 
         // Act
-        var error = Assert.Throws<DominioException>(crear);
+        var resultado = Colaborador.Crear(nombre, email, "ES");
 
         // Assert
-        Assert.Contains("email", error.Message);
+        Assert.Equal(ErrorType.Validation, resultado.Error?.Type);
+        Assert.Contains("email", resultado.Error!.Message);
     }
 
     [Theory]
@@ -45,13 +47,14 @@ public class ColaboradorTests
     public void Un_pais_que_no_es_un_codigo_de_dos_letras_se_rechaza(string pais)
     {
         // Arrange
-        Action crear = () => _ = new Colaborador("Ana", "ana@ejemplo.com", pais);
+        const string email = "ana@ejemplo.com";
 
         // Act
-        var error = Assert.Throws<DominioException>(crear);
+        var resultado = Colaborador.Crear("Ana", email, pais);
 
         // Assert
-        Assert.Contains("país", error.Message);
+        Assert.Equal(ErrorType.Validation, resultado.Error?.Type);
+        Assert.Contains("país", resultado.Error!.Message);
     }
 
     [Fact]
@@ -61,7 +64,7 @@ public class ColaboradorTests
         const string email = "  Ana.Ruiz@Ejemplo.COM ";
 
         // Act
-        var colaborador = new Colaborador(" Ana ", email, "es");
+        var colaborador = Colaborador.Crear(" Ana ", email, "es").Value;
 
         // Assert
         Assert.Equal("Ana", colaborador.Nombre);
@@ -73,14 +76,28 @@ public class ColaboradorTests
     public void Una_modificacion_no_valida_deja_al_colaborador_como_estaba()
     {
         // Arrange
-        var colaborador = new Colaborador("Ana", "ana@ejemplo.com", "ES");
+        var colaborador = Colaborador.Crear("Ana", "ana@ejemplo.com", "ES").Value;
 
         // Act
-        Action modificar = () => colaborador.Modificar("Eva", "eva@ejemplo.com", "ESP");
+        var resultado = colaborador.Modificar("Eva", "eva@ejemplo.com", "ESP");
 
         // Assert
-        Assert.Throws<DominioException>(modificar);
+        Assert.Equal(ErrorType.Validation, resultado.Error?.Type);
         Assert.Equal("Ana", colaborador.Nombre);
         Assert.Equal("ana@ejemplo.com", colaborador.Email);
+    }
+
+    [Fact]
+    public void Un_alta_rechazada_no_entrega_ningun_colaborador()
+    {
+        // Arrange
+        var resultado = Colaborador.Crear("", "ana@ejemplo.com", "ES");
+
+        // Act
+        Action leer = () => _ = resultado.Value;
+
+        // Assert
+        Assert.False(resultado.IsSuccess);
+        Assert.Throws<InvalidOperationException>(leer);
     }
 }

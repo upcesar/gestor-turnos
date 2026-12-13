@@ -20,11 +20,12 @@ public class ColaboradorRepository(GestionTurnosDbContext db) : IColaboradorRepo
 
     public void Borrar(Colaborador colaborador) => db.Colaboradores.Remove(colaborador);
 
-    public async Task GuardarAsync(CancellationToken ct)
+    public async Task<Result> GuardarAsync(CancellationToken ct)
     {
         try
         {
             await db.SaveChangesAsync(ct);
+            return Result.Success();
         }
         // Dos altas simultáneas pueden superar la comprobación previa: decide el índice único
         catch (DbUpdateException e) when (e.InnerException is PostgresException
@@ -34,7 +35,7 @@ public class ColaboradorRepository(GestionTurnosDbContext db) : IColaboradorRepo
         })
         {
             var email = e.Entries.Select(entry => entry.Entity).OfType<Colaborador>().First().Email;
-            throw new EmailDuplicadoException(email);
+            return ColaboradorErrors.EmailDuplicado(email);
         }
     }
 }
