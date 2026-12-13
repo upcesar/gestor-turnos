@@ -20,6 +20,9 @@
 | [2026.12.12-000007 El email del colaborador es único](2026.12.12-000007-email-unico-colaborador.md) | Aceptado |
 | [2026.12.12-000008 El país es un código de dos letras](2026.12.12-000008-pais-codigo-iso.md) | Aceptado |
 | [2026.12.13-000009 Las reglas de negocio se devuelven con Result](2026.12.13-000009-result-en-reglas.md) | Aceptado |
+| [2026.12.13-000010 El turno se guarda como inicio y fin en hora local](2026.12.13-000010-fecha-hora-turno.md) | Aceptado |
+| [2026.12.13-000011 Turnos contiguos y concurrencia](2026.12.13-000011-solape-y-concurrencia.md) | Aceptado |
+| [2026.12.13-000012 No se borra un colaborador con turnos](2026.12.13-000012-borrado-con-turnos.md) | Aceptado |
 
 ## Decisiones pendientes
 
@@ -27,7 +30,6 @@ Cada una se toma cuando un plan la necesita.
 
 | Id | Decisión | Ambigüedades |
 |---|---|---|
-| P3 | Modelo de fecha y hora | A1, A3, A4 |
-| P4 | Regla de solape y concurrencia | A2 |
+| P3 | Fecha que cuenta como festivo (el modelo de fecha y hora, en el 000010) | A4 |
 | P5 | Excel e importación | A5, A6, A7, A10 |
 | P6 | API de festivos y sus fallos | A9 |
