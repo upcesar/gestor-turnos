@@ -49,8 +49,8 @@ cambiar algo ajeno al PR, no lo hagas y avísalo.
 
 ## 2. Analizar
 
-Antes de clasificar, lee el código citado en su versión actual, el plan del PR, los ADR, la constitución
-y el glosario. Escribe para cada comentario qué le preocupa al OP (el motivo, no solo lo que pide) y si
+Antes de clasificar, lee el código citado en su versión actual, el plan del PR, los requisitos, la
+constitución, el glosario, el índice de ADR y los ADR relacionados con el comentario. Escribe para cada comentario qué le preocupa al OP (el motivo, no solo lo que pide) y si
 esa preocupación se cumple en el código. Si la afirmación se puede comprobar (un fallo, un caso límite),
 compruébala.
 
@@ -59,9 +59,9 @@ compruébala.
 | Sugerencia aplicable | Trae un bloque `suggestion` o un cambio puntual, correcto y sin efecto en el diseño | Aplicar |
 | Cambio | Tiene razón y altera un comportamiento, el diseño o varios archivos | Ruta de plan (paso 3) |
 | Pregunta | Pide una explicación | Responder |
-| No procede | Parte de una premisa falsa, o contradice los requisitos, la constitución o un ADR, o pide algo que ningún requisito necesita (YAGNI) | Responder con la evidencia |
+| No procede | Parte de una premisa falsa, o contradice los requisitos, la constitución o un ADR sin aportar un argumento nuevo, o pide algo que ningún requisito necesita (YAGNI) | Responder con la evidencia |
 | Nit | Preferencia de estilo o redacción sin efecto observable | Responder; si cuesta una línea y mejora la lectura, aplicar |
-| Dudoso | No se entiende, hay dos enfoques válidos o exige una decisión nueva | Preguntar a la persona usuaria |
+| Dudoso | No se entiende, hay dos enfoques válidos, exige una decisión nueva o trae un argumento nuevo contra un ADR | Preguntar a la persona usuaria |
 
 Muestra la tabla con comentario, motivo, veredicto y acción. Pregunta solo por los dudosos; con el resto,
 sigue. Un dudoso sin respuesta no bloquea a los demás y se queda abierto.
