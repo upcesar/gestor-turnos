@@ -19,6 +19,7 @@
 | [2026.12.12-000006 Pruebas de integración con Testcontainers](2026.12.12-000006-pruebas-con-testcontainers.md) | Aceptado |
 | [2026.12.12-000007 El email del colaborador es único](2026.12.12-000007-email-unico-colaborador.md) | Aceptado |
 | [2026.12.12-000008 El país es un código de dos letras](2026.12.12-000008-pais-codigo-iso.md) | Aceptado |
+| [2026.12.13-000009 Las reglas de negocio se devuelven con Result](2026.12.13-000009-result-en-reglas.md) | Aceptado |
 
 ## Decisiones pendientes
 
