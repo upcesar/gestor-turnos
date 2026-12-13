@@ -23,6 +23,8 @@
 | [2026.12.13-000010 El turno se guarda como inicio y fin en hora local](2026.12.13-000010-fecha-hora-turno.md) | Aceptado |
 | [2026.12.13-000011 Turnos contiguos y concurrencia](2026.12.13-000011-solape-y-concurrencia.md) | Aceptado |
 | [2026.12.13-000012 No se borra un colaborador con turnos](2026.12.13-000012-borrado-con-turnos.md) | Aceptado |
+| [2026.12.13-000013 Comportamiento de la importación](2026.12.13-000013-comportamiento-importacion.md) | Aceptado |
+| [2026.12.13-000014 ClosedXML para Excel](2026.12.13-000014-closedxml-para-excel.md) | Aceptado |
 
 ## Decisiones pendientes
 
@@ -31,5 +33,5 @@ Cada una se toma cuando un plan la necesita.
 | Id | Decisión | Ambigüedades |
 |---|---|---|
 | P3 | Fecha que cuenta como festivo (el modelo de fecha y hora, en el 000010) | A4 |
-| P5 | Excel e importación | A5, A6, A7, A10 |
+| P5 | Exportación a Excel (la importación, en el 000013 y el 000014) | A10 |
 | P6 | API de festivos y sus fallos | A9 |

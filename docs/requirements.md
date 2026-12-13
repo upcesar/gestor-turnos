@@ -46,9 +46,9 @@ de fallos de la API externa; facilidad de ejecución; frontend funcional y limpi
 | A2 | ¿Se solapan dos turnos contiguos, cuando uno termina al empezar el otro? | Decidida: no ([ADR 000011](adr/2026.12.13-000011-solape-y-concurrencia.md)) |
 | A3 | ¿En qué zona horaria están la fecha y las horas? | Decidida: hora local, sin zona ([ADR 000010](adr/2026.12.13-000010-fecha-hora-turno.md)) |
 | A4 | ¿Coincide con un festivo según la fecha de inicio o cualquier fecha que toque? | Abierta |
-| A5 | ¿La importación es parcial o todo o nada? | Abierta |
-| A6 | ¿Qué pasa con solapes entre filas del mismo archivo? | Abierta |
-| A7 | ¿El email es único? ¿Qué pasa con un email desconocido al importar? | Decidida en parte: es único ([ADR 000007](adr/2026.12.12-000007-email-unico-colaborador.md)); el email desconocido sigue abierto |
+| A5 | ¿La importación es parcial o todo o nada? | Decidida: parcial ([ADR 000013](adr/2026.12.13-000013-comportamiento-importacion.md)) |
+| A6 | ¿Qué pasa con solapes entre filas del mismo archivo? | Decidida: entra la primera y falla la segunda ([ADR 000013](adr/2026.12.13-000013-comportamiento-importacion.md)) |
+| A7 | ¿El email es único? ¿Qué pasa con un email desconocido al importar? | Decidida: es único ([ADR 000007](adr/2026.12.12-000007-email-unico-colaborador.md)); con un email desconocido la fila falla ([ADR 000013](adr/2026.12.13-000013-comportamiento-importacion.md)) |
 | A8 | ¿Se puede borrar un colaborador con turnos? | Decidida: no ([ADR 000012](adr/2026.12.13-000012-borrado-con-turnos.md)) |
 | A9 | ¿Qué muestra el listado si falla la API de festivos? | Abierta |
 | A10 | ¿Son inclusivos los límites del rango de exportación? ¿Se puede exportar sin rango? | Abierta |

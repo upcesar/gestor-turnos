@@ -11,6 +11,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddInfra();
 builder.Services.AddScoped<ColaboradorService>();
 builder.Services.AddScoped<TurnoService>();
+builder.Services.AddScoped<ImportacionDeTurnos>();
 
 var app = builder.Build();
 

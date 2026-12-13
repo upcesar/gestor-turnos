@@ -14,7 +14,8 @@ public static class InfraExtensions
                 options.UseNpgsql(cadena);
             })
             .AddScoped<IColaboradorRepository, ColaboradorRepository>()
-            .AddScoped<ITurnoRepository, TurnoRepository>();
+            .AddScoped<ITurnoRepository, TurnoRepository>()
+            .AddScoped<ITurnoReader, ExcelTurnoReader>();
 
     public static async Task AplicarMigracionesAsync(this IServiceProvider services)
     {

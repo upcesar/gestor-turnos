@@ -6,7 +6,8 @@ interfaz en Angular.
 ## Estado
 
 La API gestiona el alta, la consulta, la modificación y la baja de colaboradores y de turnos, sin admitir
-turnos solapados de un mismo colaborador. La interfaz Angular solo muestra un saludo.
+turnos solapados de un mismo colaborador, y la importación de turnos desde Excel. La interfaz Angular solo
+muestra un saludo.
 
 ## Cómo ejecutarlo
 
@@ -32,6 +33,19 @@ Con Podman en WSL2 (lo usado en el desarrollo), dentro de la distribución:
 systemctl --user start podman.socket
 podman compose up -d
 ```
+
+## Importación desde Excel
+
+`POST /api/turnos/importacion` recibe un `.xlsx` en el campo `archivo` y devuelve las filas importadas y las
+fallidas con su motivo. Se lee la primera hoja y su primera fila debe tener estas columnas, en cualquier
+orden:
+
+| Email | Fecha | HoraInicio | HoraFin |
+|---|---|---|---|
+| ana@ejemplo.com | 2026-12-15 | 22:00 | 06:00 |
+
+La fecha y las horas pueden ser celdas de fecha u hora de Excel, o texto: `aaaa-MM-dd` o `dd/MM/aaaa` para
+la fecha y `HH:mm` para las horas. El colaborador debe existir.
 
 ## Pruebas
 
@@ -96,6 +110,15 @@ Sobre los turnos:
 - Un turno puede reasignarse a otro colaborador. Si el colaborador indicado no existe, la respuesta es 400,
   como el resto de validaciones de los datos enviados.
 
+Sobre la importación desde Excel:
+
+- Es parcial: las filas válidas se guardan y el informe explica las fallidas.
+- Las filas se procesan en orden; si dos se solapan, entra la primera.
+- Un email que no es de ningún colaborador hace fallar la fila; no se crean colaboradores.
+- La fecha admite celdas de Excel o texto `aaaa-MM-dd` y `dd/MM/aaaa`.
+- Como máximo 1000 filas y 2 MB.
+- Se lee con ClosedXML.
+
 ### Ambigüedades por confirmar
 
 - ¿Hace falta un endpoint para borrar de una vez los turnos de un colaborador? Hoy habría que borrarlos uno
@@ -105,7 +128,7 @@ Sobre los turnos:
 
 Todavía sin construir:
 
-- Importación y exportación en Excel, y los festivos de la API externa.
+- Exportación a Excel y los festivos de la API externa.
 - Pantallas de la interfaz.
 - Filtros del listado de turnos, zonas horarias, duración máxima y descansos entre turnos.
 - Contenedores para la API y la interfaz.

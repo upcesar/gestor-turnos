@@ -1,4 +1,5 @@
 using GestionTurnos.Aplicacion;
+using GestionTurnos.Dominio;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GestionTurnos.WebApi;
@@ -6,7 +7,7 @@ namespace GestionTurnos.WebApi;
 [ApiController]
 [Route("api/turnos")]
 [Produces("application/json")]
-public class TurnosController(TurnoService turnos) : ControllerBase
+public class TurnosController(TurnoService turnos, ImportacionDeTurnos importacion) : ControllerBase
 {
     [HttpGet]
     public async Task<IEnumerable<TurnoResponse>> Listar(CancellationToken ct) =>
@@ -34,6 +35,26 @@ public class TurnosController(TurnoService turnos) : ControllerBase
             ? CreatedAtAction(nameof(Consultar), new { id = alta.Value.Id }, TurnoResponse.Desde(alta.Value))
             : this.Problema(alta.Error!);
     }
+
+    [HttpPost("importacion")]
+    [Consumes("multipart/form-data")]
+    [ProducesResponseType<InformeDeImportacion>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<InformeDeImportacion>> Importar(IFormFile? archivo, CancellationToken ct)
+    {
+        // Se comprueba aquí para explicarlo en términos del negocio y no con el mensaje genérico
+        if (archivo is null)
+            return Invalido("Hay que adjuntar un archivo .xlsx en el campo 'archivo'.");
+        if (archivo.Length > ImportacionDeTurnos.MaximoDeBytes)
+            return Invalido("El archivo supera el tamaño máximo de 2 MB.");
+
+        await using var contenido = archivo.OpenReadStream();
+        var informe = await importacion.ImportarAsync(contenido, ct);
+
+        return informe.IsSuccess ? informe.Value : this.Problema(informe.Error!);
+    }
+
+    private JsonResult Invalido(string mensaje) => this.Problema(new Error(ErrorType.Validation, mensaje));
 
     [HttpPut("{id:guid}")]
     [ProducesResponseType<TurnoResponse>(StatusCodes.Status200OK)]

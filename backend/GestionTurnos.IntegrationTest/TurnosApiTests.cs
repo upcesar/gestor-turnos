@@ -287,7 +287,7 @@ public class TurnosApiTests(ApiFactory api) : IClassFixture<ApiFactory>
     }
 
     [Fact]
-    public async Task El_documento_OpenAPI_publica_las_cinco_operaciones_de_turnos()
+    public async Task El_documento_OpenAPI_publica_las_operaciones_de_turnos()
     {
         // Arrange
         const string documento = "/openapi/v1.json";
@@ -302,7 +302,7 @@ public class TurnosApiTests(ApiFactory api) : IClassFixture<ApiFactory>
             .Order();
         Assert.Equal(
             ["delete /api/turnos/{id}", "get /api/turnos", "get /api/turnos/{id}",
-             "post /api/turnos", "put /api/turnos/{id}"],
+             "post /api/turnos", "post /api/turnos/importacion", "put /api/turnos/{id}"],
             operaciones);
     }
 }

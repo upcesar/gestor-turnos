@@ -38,11 +38,18 @@ public class TurnoRepository(GestionTurnosDbContext db) : ITurnoRepository
         catch (Exception e) when (e.SqlState() is PostgresErrorCodes.ExclusionViolation
                                                    or PostgresErrorCodes.DeadlockDetected)
         {
-            return TurnoErrors.Solape;
+            return Descartar(TurnoErrors.Solape);
         }
         catch (Exception e) when (e.SqlState() is PostgresErrorCodes.ForeignKeyViolation)
         {
-            return TurnoErrors.ColaboradorNoExiste;
+            return Descartar(TurnoErrors.ColaboradorNoExiste);
         }
+    }
+
+    // El turno rechazado sigue pendiente en el contexto: sin esto se reintentaría en el siguiente guardado
+    private Error Descartar(Error error)
+    {
+        db.ChangeTracker.Clear();
+        return error;
     }
 }

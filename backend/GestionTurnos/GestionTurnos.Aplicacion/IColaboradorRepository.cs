@@ -7,6 +7,8 @@ public interface IColaboradorRepository
 {
     Task<IReadOnlyList<Colaborador>> ListarAsync(CancellationToken ct);
     Task<Colaborador?> BuscarAsync(Guid id, CancellationToken ct);
+    /// <param name="email">Ya normalizado.</param>
+    Task<Colaborador?> BuscarPorEmailAsync(string email, CancellationToken ct);
     Task<bool> ExisteEmailAsync(string email, Guid idExcluido, CancellationToken ct);
     Task<bool> TieneTurnosAsync(Guid id, CancellationToken ct);
     void Agregar(Colaborador colaborador);
