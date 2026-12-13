@@ -34,8 +34,9 @@ comments(first:50){nodes{author{login} body diffHunk url}}}}}}}'
 Abiertos son:
 
 - los hilos con `isResolved: false`;
-- los comentarios generales y los textos de revisión (`comments` y `reviews` de `gh pr view`) que piden o
-  preguntan algo.
+- los comentarios generales y los textos de revisión con contenido (`comments` y `reviews` de
+  `gh pr view`), también los que solo generan ruido. No cuentan las respuestas ni las peticiones de revisión
+  que publicó esta skill.
 
 Un hilo sin resolver que ya tiene respuesta es un hilo reabierto, el OP no quedó satisfecho. Se vuelve a
 analizar con lo que haya añadido y no se repite la misma respuesta. Si lo reabrió sin explicar por qué y no
@@ -61,6 +62,7 @@ compruébala.
 | Pregunta | Pide una explicación | Responder |
 | No procede | Parte de una premisa falsa, o contradice los requisitos, la constitución o un ADR sin aportar un argumento nuevo, o pide algo que ningún requisito necesita (YAGNI) | Responder con la evidencia |
 | Nit | Preferencia de estilo o redacción sin efecto observable | Responder; si cuesta una línea y mejora la lectura, aplicar |
+| Ruido | Fuera del tema, repetido, una opinión suelta o sin una petición concreta | Responder en una o dos frases, sin cambiar nada |
 | Dudoso | No se entiende, hay dos enfoques válidos, exige una decisión nueva o trae un argumento nuevo contra un ADR | Preguntar a la persona usuaria |
 
 Muestra la tabla con comentario, motivo, veredicto y acción. Pregunta solo por los dudosos; con el resto,
@@ -94,20 +96,25 @@ Primero se sube el código y después se contesta. Una respuesta por hilo, en es
 Escribe como el autor del PR contestando a un compañero, en primera persona y retomando lo que dice el
 hilo.
 
-- **Cordial, firme y directa.** La primera frase ya contesta. Si el OP tiene razón, se reconoce en pocas
-  palabras. Si no la tiene, se dice con respeto y con el motivo, sin disculpas ni rodeos.
+- **Cordial, firme y directa.** La respuesta va al punto, sin disculpas ni rodeos. Si no se hace el cambio,
+  se dice con claridad y con el motivo.
+- **Reconoce la contribución.** Siempre, sirva o no el comentario, incluido el ruido. Una frase corta que
+  nombre algo concreto de lo que aportó el OP, sin exagerar ni dar una razón que no tiene.
+- **Comunicación positiva.** Di lo que se hace y por qué, no lo que el OP hizo mal. Evita «no entendiste»,
+  «eso es incorrecto» o «no tiene sentido». Ante un tono áspero o irónico, contesta solo al fondo.
 - **Texto corrido.** De dos a cinco frases cortas. Sin títulos, listas, tablas ni negritas. El código solo
   cuando haga falta para entenderse.
 - **Puntuación sencilla.** Punto, coma y signos de pregunta. Sin punto y coma, rayas, flechas, paréntesis
   ni dos puntos para rematar una frase.
-- **Sin rastro de plantilla.** Sin emojis, elogios de entrada («Excelente observación»), resúmenes finales,
+- **Sin rastro de plantilla.** Sin emojis, elogios genéricos («Excelente observación»), resúmenes finales,
   ofrecimientos de ayuda, firmas ni menciones a una IA o a esta skill.
 - **Solo lo comprobado.** No digas que probaste algo que no probaste.
 
 Ejemplo, para «¿Por qué usar Task.WhenAll? ¿No basta un await?»:
 
-> Aquí son dos peticiones y la idea es que salgan a la vez. Con un await por cada una, la segunda esperaría
-> a que termine la primera y la prueba no llegaría a cubrir el caso simultáneo. Por eso lo dejo así.
+> Gracias por fijarte en cómo lanzo las peticiones. Aquí son dos y la idea es que salgan a la vez. Con un
+> await en cada llamada, la segunda esperaría a que termine la primera y la prueba no llegaría a cubrir el
+> caso simultáneo. Por eso lo dejo así.
 
 Guarda el texto en un archivo temporal fuera del repositorio y reléelo contra estas reglas antes de
 publicar.
