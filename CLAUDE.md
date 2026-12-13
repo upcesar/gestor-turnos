@@ -23,6 +23,7 @@ Lee [la constitución](docs/constitucion.md) (manda sobre planes y skills), [el 
 | Aplicar las notas de revisión | `/ajustar-plan` |
 | Implementar un plan aprobado | `/implementar` (encadena las siguientes) |
 | Desechar un plan y volver a `main` | `/desechar-plan` |
+| Atender los comentarios de un PR | `/resolver-comentarios-pull-request <url>` |
 | Por separado | `/codificar`, `/escribir-pruebas`, `/compilar`, `/entregar`, `/abrir-pull-request` |
 
 Para la aplicación, este flujo sustituye al de brainstorming y planes de superpowers.
