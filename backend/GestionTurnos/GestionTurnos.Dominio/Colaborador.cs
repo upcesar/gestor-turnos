@@ -36,11 +36,13 @@ public class Colaborador
             return paisValido.Error!;
 
         Nombre = nombre.Trim();
-        // ADR 000007: el email se compara sin distinguir mayúsculas
-        Email = emailLimpio.ToLowerInvariant();
+        Email = NormalizarEmail(emailLimpio);
         Pais = paisValido.Value;
         return Result.Success();
     }
+
+    /// <summary>ADR 000007: el email se compara sin distinguir mayúsculas.</summary>
+    public static string NormalizarEmail(string email) => email.Trim().ToLowerInvariant();
 
     private static Error Invalido(string mensaje) => new(ErrorType.Validation, mensaje);
 }

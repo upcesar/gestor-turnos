@@ -13,6 +13,9 @@ public class ColaboradorRepository(GestionTurnosDbContext db) : IColaboradorRepo
     public Task<Colaborador?> BuscarAsync(Guid id, CancellationToken ct) =>
         db.Colaboradores.SingleOrDefaultAsync(c => c.Id == id, ct);
 
+    public Task<Colaborador?> BuscarPorEmailAsync(string email, CancellationToken ct) =>
+        db.Colaboradores.SingleOrDefaultAsync(c => c.Email == email, ct);
+
     public Task<bool> ExisteEmailAsync(string email, Guid idExcluido, CancellationToken ct) =>
         db.Colaboradores.AnyAsync(c => c.Email == email && c.Id != idExcluido, ct);
 
