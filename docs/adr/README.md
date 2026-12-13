@@ -12,6 +12,13 @@
 | ADR | Estado |
 |---|---|
 | [2026.12.12-000001 Registrar las decisiones con ADR](2026.12.12-000001-usar-adr.md) | Aceptado |
+| [2026.12.12-000002 Añadir la separación de conceptos a la constitución](2026.12.12-000002-separacion-conceptos.md) | Aceptado |
+| [2026.12.12-000003 Un proyecto de producción con las capas en carpetas](2026.12.12-000003-organizacion-por-capas.md) | Aceptado |
+| [2026.12.12-000004 Controladores de Web API en lugar de Minimal API](2026.12.12-000004-usar-controladores-webapi.md) | Aceptado |
+| [2026.12.12-000005 PostgreSQL como base de datos](2026.12.12-000005-base-datos-postgresql.md) | Aceptado |
+| [2026.12.12-000006 Pruebas de integración con Testcontainers](2026.12.12-000006-pruebas-con-testcontainers.md) | Aceptado |
+| [2026.12.12-000007 El email del colaborador es único](2026.12.12-000007-email-unico-colaborador.md) | Aceptado |
+| [2026.12.12-000008 El país es un código de dos letras](2026.12.12-000008-pais-codigo-iso.md) | Aceptado |
 
 ## Decisiones pendientes
 
@@ -19,10 +26,7 @@ Cada una se toma cuando un plan la necesita.
 
 | Id | Decisión | Ambigüedades |
 |---|---|---|
-| P1 | Base de datos | |
-| P2 | Organización del backend | |
 | P3 | Modelo de fecha y hora | A1, A3, A4 |
 | P4 | Regla de solape y concurrencia | A2 |
 | P5 | Excel e importación | A5, A6, A7, A10 |
 | P6 | API de festivos y sus fallos | A9 |
-| P7 | Estrategia de pruebas | |

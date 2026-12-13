@@ -7,6 +7,13 @@ API REST en .NET 9 e interfaz en Angular. Desarrollo guiado por especificaciones
 Lee [la constitución](docs/constitucion.md) (manda sobre planes y skills), [el glosario](docs/glosario.md),
 [los requisitos](docs/requirements.md) y [los ADR](docs/adr/README.md).
 
+## Estructura y comandos
+
+- `backend/`: solución `GestionTurnos.slnx`; el proyecto `GestionTurnos` tiene una carpeta y un namespace por capa.
+  `dotnet build` y `dotnet test` (las de integración necesitan contenedores; con Podman, ver el README).
+- `frontend/`: Angular. `npx ng build` y `npx ng test --watch=false`.
+- Migraciones, desde `backend/`: `dotnet ef migrations add <Nombre> --project GestionTurnos --output-dir GestionTurnos.Infra/Migrations`.
+
 ## Flujo
 
 | Momento | Skill |

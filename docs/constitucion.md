@@ -6,6 +6,7 @@ contradice, manda la constitución.
 | Versión | Fecha y hora | Estado | Descripción corta |
 |---|---|---|---|
 | 1.0 | 2026-12-12 15:10 | Borrador | Constitución inicial |
+| 1.1 | 2026-12-12 15:50 | Borrador | Separación de conceptos |
 
 ## 1. Alcance y plazo
 
@@ -26,6 +27,21 @@ Ante un conflicto gana el de número menor.
 Un patrón se introduce cuando resuelve un problema presente, que el plan nombra. Una interfaz con una
 sola implementación solo se justifica si aísla algo externo (por ejemplo, una API de terceros).
 
+### 3.1 Separación de conceptos
+
+- Cada capa tiene un motivo para cambiar: `Dominio`, las reglas del negocio; `Aplicacion`, la
+  orquestación y la definición de fronteras; `Infra`, la base de datos, los archivos y las API
+  externas; `WebApi`, HTTP.
+- Las dependencias apuntan hacia el dominio. `Dominio` no depende de frameworks ni de otra capa.
+- El dominio es rico: las reglas y las invariantes viven en sus objetos, no en los servicios.
+- `Infra` implementa las fronteras que define `Aplicacion`. Solo la raíz de composición la conoce.
+- Las capas son carpetas de un mismo proyecto; una prueba de arquitectura vigila las dependencias.
+- En el frontend, los componentes presentan, los servicios acceden a datos y los modelos expresan el
+  dominio.
+- Se aplica bajo YAGNI y KISS: no se crean interfaces, DTO ni clases que ningún requisito pida.
+- Los nombres de las capas (`Dominio`, `Aplicacion`, `Infra` y `WebApi`) son los de la estructura y
+  quedan exceptuados de la regla de idioma del artículo 4.
+
 ## 4. Lenguaje ubicuo
 
 - El [glosario](glosario.md) es la única fuente de los términos del negocio.
@@ -38,6 +54,7 @@ sola implementación solo se justifica si aísla algo externo (por ejemplo, una 
 ## 5. Backend (.NET 9)
 
 - API REST documentada con OpenAPI/Swagger.
+- La API usa controladores, no Minimal API.
 - Tipos de referencia anulables activados; el build no deja advertencias nuevas.
 - E/S asíncrona con `CancellationToken`.
 - Los controladores o endpoints no contienen reglas de negocio.

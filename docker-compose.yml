@@ -1,0 +1,20 @@
+# PostgreSQL de desarrollo (ADR 000005). La contraseña por defecto es local y no vale fuera del equipo.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: gestion_turnos
+      POSTGRES_USER: gestor
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gestor_dev}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - datos:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gestor -d gestion_turnos"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  datos:

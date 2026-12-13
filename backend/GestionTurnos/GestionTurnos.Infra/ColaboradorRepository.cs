@@ -1,0 +1,40 @@
+using GestionTurnos.Aplicacion;
+using GestionTurnos.Dominio;
+using Microsoft.EntityFrameworkCore;
+using Npgsql;
+
+namespace GestionTurnos.Infra;
+
+public class ColaboradorRepository(GestionTurnosDbContext db) : IColaboradorRepository
+{
+    public async Task<IReadOnlyList<Colaborador>> ListarAsync(CancellationToken ct) =>
+        await db.Colaboradores.AsNoTracking().OrderBy(c => c.Nombre).ToListAsync(ct);
+
+    public Task<Colaborador?> BuscarAsync(Guid id, CancellationToken ct) =>
+        db.Colaboradores.SingleOrDefaultAsync(c => c.Id == id, ct);
+
+    public Task<bool> ExisteEmailAsync(string email, Guid idExcluido, CancellationToken ct) =>
+        db.Colaboradores.AnyAsync(c => c.Email == email && c.Id != idExcluido, ct);
+
+    public void Agregar(Colaborador colaborador) => db.Colaboradores.Add(colaborador);
+
+    public void Borrar(Colaborador colaborador) => db.Colaboradores.Remove(colaborador);
+
+    public async Task GuardarAsync(CancellationToken ct)
+    {
+        try
+        {
+            await db.SaveChangesAsync(ct);
+        }
+        // Dos altas simultáneas pueden superar la comprobación previa: decide el índice único
+        catch (DbUpdateException e) when (e.InnerException is PostgresException
+        {
+            SqlState: PostgresErrorCodes.UniqueViolation,
+            ConstraintName: GestionTurnosDbContext.IndiceEmail
+        })
+        {
+            var email = e.Entries.Select(entry => entry.Entity).OfType<Colaborador>().First().Email;
+            throw new EmailDuplicadoException(email);
+        }
+    }
+}
