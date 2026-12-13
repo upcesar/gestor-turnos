@@ -5,8 +5,8 @@ interfaz en Angular.
 
 ## Estado
 
-Primera iteración: estructura de la aplicación. La API gestiona el alta, la consulta, la modificación y
-la baja de colaboradores; la interfaz Angular solo muestra un saludo. Los turnos todavía no están.
+La API gestiona el alta, la consulta, la modificación y la baja de colaboradores y de turnos, sin admitir
+turnos solapados de un mismo colaborador. La interfaz Angular solo muestra un saludo.
 
 ## Cómo ejecutarlo
 
@@ -69,7 +69,9 @@ dotnet test backend/GestionTurnos.slnx
 | `backend/GestionTurnos.IntegrationTest` | API y base de datos de extremo a extremo |
 | `frontend` | Interfaz Angular |
 
-El contrato de la API está en la [especificación de separación de conceptos](docs/specs/2026.12.12-000002-separacion-conceptos.md).
+El contrato de la API se publica en Swagger UI (`/swagger`). El diseño está en la
+[especificación de separación de conceptos](docs/specs/2026.12.12-000002-separacion-conceptos.md) y en el
+[plan de la API de turnos](docs/plans/2026.12.13-000004-api-turnos.md).
 
 ## Decisiones de diseño
 
@@ -84,12 +86,28 @@ Decididas hasta ahora:
 - El país es un código ISO de dos letras; solo se valida el formato y se guarda en mayúsculas.
 - Las reglas de negocio incumplidas se devuelven con un `Result` propio, no con excepciones.
 
+Sobre los turnos:
+
+- Un turno puede cruzar la medianoche: si la hora de fin es anterior a la de inicio, termina al día siguiente.
+- Fecha y horas son locales del colaborador, sin zona horaria.
+- Dos turnos contiguos no se solapan y quedan separados; para ampliar uno se modifica.
+- Una restricción en PostgreSQL impide los solapes también con peticiones simultáneas.
+- No se puede borrar un colaborador con turnos (409).
+- Un turno puede reasignarse a otro colaborador. Si el colaborador indicado no existe, la respuesta es 400,
+  como el resto de validaciones de los datos enviados.
+
+### Ambigüedades por confirmar
+
+- ¿Hace falta un endpoint para borrar de una vez los turnos de un colaborador? Hoy habría que borrarlos uno
+  a uno antes de darlo de baja. No se construye mientras no se confirme.
+
 ## Fuera de alcance
 
-En esta iteración, porque solo se prepara la estructura:
+Todavía sin construir:
 
-- Turnos y sus reglas, y la integración con la API externa.
+- Importación y exportación en Excel, y los festivos de la API externa.
 - Pantallas de la interfaz.
+- Filtros del listado de turnos, zonas horarias, duración máxima y descansos entre turnos.
 - Contenedores para la API y la interfaz.
 - Paginación y autenticación.
 
