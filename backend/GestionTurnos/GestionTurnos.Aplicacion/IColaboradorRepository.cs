@@ -11,6 +11,6 @@ public interface IColaboradorRepository
     void Agregar(Colaborador colaborador);
     void Borrar(Colaborador colaborador);
 
-    /// <exception cref="EmailDuplicadoException">Otro colaborador ya usa el email.</exception>
-    Task GuardarAsync(CancellationToken ct);
+    /// <returns>Un error <see cref="ErrorType.Conflict"/> si otro colaborador ya usa el email.</returns>
+    Task<Result> GuardarAsync(CancellationToken ct);
 }

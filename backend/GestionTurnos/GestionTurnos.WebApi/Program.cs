@@ -7,7 +7,6 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddProblemDetails();
-builder.Services.AddExceptionHandler<ReglasExceptionHandler>();
 builder.Services.AddOpenApi();
 builder.Services.AddInfra();
 builder.Services.AddScoped<ColaboradorService>();
