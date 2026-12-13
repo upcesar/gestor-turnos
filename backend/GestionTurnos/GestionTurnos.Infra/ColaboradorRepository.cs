@@ -16,6 +16,9 @@ public class ColaboradorRepository(GestionTurnosDbContext db) : IColaboradorRepo
     public Task<bool> ExisteEmailAsync(string email, Guid idExcluido, CancellationToken ct) =>
         db.Colaboradores.AnyAsync(c => c.Email == email && c.Id != idExcluido, ct);
 
+    public Task<bool> TieneTurnosAsync(Guid id, CancellationToken ct) =>
+        db.Turnos.AnyAsync(t => t.ColaboradorId == id, ct);
+
     public void Agregar(Colaborador colaborador) => db.Colaboradores.Add(colaborador);
 
     public void Borrar(Colaborador colaborador) => db.Colaboradores.Remove(colaborador);
@@ -36,6 +39,11 @@ public class ColaboradorRepository(GestionTurnosDbContext db) : IColaboradorRepo
         {
             var email = e.Entries.Select(entry => entry.Entity).OfType<Colaborador>().First().Email;
             return ColaboradorErrors.EmailDuplicado(email);
+        }
+        // Un turno creado después de la comprobación previa: decide la clave foránea
+        catch (Exception e) when (e.SqlState() is PostgresErrorCodes.ForeignKeyViolation)
+        {
+            return ColaboradorErrors.ConTurnos;
         }
     }
 }

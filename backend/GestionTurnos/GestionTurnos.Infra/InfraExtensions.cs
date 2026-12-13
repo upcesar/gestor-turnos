@@ -13,7 +13,8 @@ public static class InfraExtensions
                     ?? throw new InvalidOperationException("Falta la cadena de conexión 'GestionTurnos'.");
                 options.UseNpgsql(cadena);
             })
-            .AddScoped<IColaboradorRepository, ColaboradorRepository>();
+            .AddScoped<IColaboradorRepository, ColaboradorRepository>()
+            .AddScoped<ITurnoRepository, TurnoRepository>();
 
     public static async Task AplicarMigracionesAsync(this IServiceProvider services)
     {

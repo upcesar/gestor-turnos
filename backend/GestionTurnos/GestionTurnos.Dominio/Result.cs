@@ -3,7 +3,7 @@ namespace GestionTurnos.Dominio;
 public enum ErrorType { Validation, Conflict, NotFound }
 
 /// <summary>Una regla del negocio que no se cumple.</summary>
-public sealed record Error(ErrorType Type, string Message);
+public sealed record Error(ErrorType Type, string Message, string? Title = null);
 
 /// <summary>Resultado de una operación que puede incumplir una regla del negocio (ADR 000009).</summary>
 public class Result

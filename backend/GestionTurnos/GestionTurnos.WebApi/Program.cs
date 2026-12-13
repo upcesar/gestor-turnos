@@ -10,6 +10,7 @@ builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
 builder.Services.AddInfra();
 builder.Services.AddScoped<ColaboradorService>();
+builder.Services.AddScoped<TurnoService>();
 
 var app = builder.Build();
 
