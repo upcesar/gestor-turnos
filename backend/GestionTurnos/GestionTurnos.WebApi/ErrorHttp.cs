@@ -18,7 +18,7 @@ public static class ErrorHttp
         };
 
         var problema = controller.ProblemDetailsFactory.CreateProblemDetails(
-            controller.HttpContext, estado, titulo, detail: error.Message);
+            controller.HttpContext, estado, error.Title ?? titulo, detail: error.Message);
 
         // Con ObjectResult, el [Produces] del controlador cambiaría el tipo a application/json
         return new JsonResult(problema) { StatusCode = estado, ContentType = "application/problem+json" };

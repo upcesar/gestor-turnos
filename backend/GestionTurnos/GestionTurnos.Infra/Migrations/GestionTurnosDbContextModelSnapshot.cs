@@ -20,6 +20,7 @@ namespace GestionTurnos.Infra.Migrations
                 .HasAnnotation("ProductVersion", "9.0.23")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
+            NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "btree_gist");
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
             modelBuilder.Entity("GestionTurnos.Dominio.Colaborador", b =>
@@ -47,6 +48,36 @@ namespace GestionTurnos.Infra.Migrations
                         .HasDatabaseName("ix_colaboradores_email");
 
                     b.ToTable("colaboradores", (string)null);
+                });
+
+            modelBuilder.Entity("GestionTurnos.Dominio.Turno", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ColaboradorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("Fin")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime>("Inicio")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ColaboradorId", "Inicio");
+
+                    b.ToTable("turnos", (string)null);
+                });
+
+            modelBuilder.Entity("GestionTurnos.Dominio.Turno", b =>
+                {
+                    b.HasOne("GestionTurnos.Dominio.Colaborador", null)
+                        .WithMany()
+                        .HasForeignKey("ColaboradorId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

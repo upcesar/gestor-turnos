@@ -222,6 +222,7 @@ public class ColaboradoresApiTests(ApiFactory api) : IClassFixture<ApiFactory>
 
         // Assert
         var operaciones = openApi.GetProperty("paths").EnumerateObject()
+            .Where(ruta => ruta.Name.StartsWith(Ruta))
             .SelectMany(ruta => ruta.Value.EnumerateObject().Select(metodo => $"{metodo.Name} {ruta.Name}"))
             .Order();
         Assert.Equal(
