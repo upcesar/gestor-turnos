@@ -11,6 +11,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddInfra();
 builder.Services.AddScoped<ColaboradorService>();
 builder.Services.AddScoped<TurnoService>();
+builder.Services.AddScoped<ListadoDeTurnos>();
 builder.Services.AddScoped<ImportacionDeTurnos>();
 builder.Services.AddScoped<ExportacionDeTurnos>();
 
@@ -21,6 +22,7 @@ app.UseStatusCodePages();
 app.MapOpenApi();
 app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "Gestor de turnos"));
 app.MapControllers();
+app.MapHealthChecks("/health");
 
 await app.Services.AplicarMigracionesAsync();
 await app.RunAsync();

@@ -5,8 +5,6 @@ namespace GestionTurnos.Aplicacion;
 
 public class TurnoService(ITurnoRepository turnos, IColaboradorRepository colaboradores)
 {
-    public Task<IReadOnlyList<Turno>> ListarAsync(CancellationToken ct) => turnos.ListarAsync(ct);
-
     public Task<Turno?> BuscarAsync(Guid id, CancellationToken ct) => turnos.BuscarAsync(id, ct);
 
     public async Task<Result<Turno>> CrearAsync(
