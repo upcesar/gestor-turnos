@@ -1,6 +1,4 @@
-using GestionTurnos.Dominio;
-
-namespace GestionTurnos.Aplicacion.Interfaces.Files;
+namespace GestionTurnos.Dominio.Interfaces.Files;
 
 /// <summary>Fila leída del archivo. Un dato vacío es nulo; uno ilegible llega como <c>Error</c>.</summary>
 public record FilaDeImportacion(

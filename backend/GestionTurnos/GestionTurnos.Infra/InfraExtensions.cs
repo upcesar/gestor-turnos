@@ -1,6 +1,5 @@
-using GestionTurnos.Aplicacion;
-using GestionTurnos.Aplicacion.Interfaces.Files;
-using GestionTurnos.Aplicacion.Interfaces.Repositories;
+using GestionTurnos.Dominio.Interfaces.Files;
+using GestionTurnos.Dominio.Interfaces.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 namespace GestionTurnos.Infra;

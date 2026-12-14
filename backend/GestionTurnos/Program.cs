@@ -2,7 +2,7 @@ using GestionTurnos.Aplicacion;
 using GestionTurnos.Infra;
 using GestionTurnos.WebApi;
 
-// Raíz de composición: el único punto de WebApi que conoce a Infra
+// Raíz de composición: el único punto que conoce a Infra
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();

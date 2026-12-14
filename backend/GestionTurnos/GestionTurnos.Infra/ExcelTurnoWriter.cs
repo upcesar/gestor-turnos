@@ -1,5 +1,5 @@
 using ClosedXML.Excel;
-using GestionTurnos.Aplicacion.Interfaces.Files;
+using GestionTurnos.Dominio.Interfaces.Files;
 
 namespace GestionTurnos.Infra;
 

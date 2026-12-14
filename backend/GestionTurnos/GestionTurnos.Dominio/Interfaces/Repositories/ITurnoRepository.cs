@@ -1,6 +1,4 @@
-using GestionTurnos.Dominio;
-
-namespace GestionTurnos.Aplicacion.Interfaces.Repositories;
+namespace GestionTurnos.Dominio.Interfaces.Repositories;
 
 /// <summary>Frontera con el almacenamiento de turnos.</summary>
 public interface ITurnoRepository
