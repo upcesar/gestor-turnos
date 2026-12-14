@@ -27,7 +27,7 @@ fuera() {
         "**/Program.cs" \
         "**/GestionTurnos.WebApi/*Controller.cs" \
         "**/GestionTurnos.WebApi/*Contratos.cs" \
-        "**/GestionTurnos.Infra/*Repository.cs" \
+        "**/GestionTurnos.Infra/Repositories/*.cs" \
         "**/GestionTurnos.Infra/GestionTurnosDbContext.cs" \
         "**/GestionTurnos.Infra/PostgresErrors.cs" \
         "**/GestionTurnos.Infra/InfraExtensions.cs"
@@ -36,7 +36,7 @@ fuera() {
     IntegrationTest)
       printf '%s\n' \
         "**/GestionTurnos.Dominio/**/*.cs" \
-        "**/GestionTurnos.Infra/ExcelTurno*.cs" \
+        "**/GestionTurnos.Infra/Files/Excel/ExcelTurno*.cs" \
         "**/GestionTurnos.WebApi/ErrorHttp.cs"
       ;;
   esac

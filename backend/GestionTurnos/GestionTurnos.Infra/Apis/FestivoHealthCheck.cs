@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Polly.CircuitBreaker;
 
-namespace GestionTurnos.Infra;
+namespace GestionTurnos.Infra.Apis;
 
 /// <summary>Lee el circuito de festivos sin llamar a la API: su caída degrada, no detiene.</summary>
 public class FestivoHealthCheck(CircuitBreakerStateProvider circuito) : IHealthCheck

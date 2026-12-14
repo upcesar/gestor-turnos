@@ -1,4 +1,4 @@
-namespace GestionTurnos.Infra;
+namespace GestionTurnos.Infra.Apis;
 
 /// <summary>Sección «Festivos» de la configuración (ADR 000018).</summary>
 public class FestivoOptions

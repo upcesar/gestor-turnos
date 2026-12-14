@@ -3,7 +3,7 @@ using GestionTurnos.Dominio;
 using GestionTurnos.Dominio.Interfaces.Apis;
 using Microsoft.Extensions.Caching.Memory;
 
-namespace GestionTurnos.Infra;
+namespace GestionTurnos.Infra.Apis;
 
 /// <summary>Festivos nacionales de Nager.Date, API v4 (ADR 000018).</summary>
 public class NagerFestivoClient(HttpClient http, IMemoryCache cache, ILogger<NagerFestivoClient> logger)
