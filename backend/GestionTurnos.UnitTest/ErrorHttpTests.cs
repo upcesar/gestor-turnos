@@ -1,10 +1,12 @@
 using System.Diagnostics;
+using System.Text.Json;
 using GestionTurnos.Dominio;
 using GestionTurnos.WebApi;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Infrastructure;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace GestionTurnos.UnitTest;
 
@@ -43,6 +45,73 @@ public class ErrorHttpTests
 
         // Assert
         Assert.Throws<UnreachableException>(traducir);
+    }
+
+    [Theory]
+    [InlineData("$.fecha", "application/json", "La fecha debe tener el formato aaaa-MM-dd.")]
+    [InlineData("desde", null, "La fecha 'desde' debe tener el formato aaaa-MM-dd.")]
+    [InlineData("$", "application/json", "El cuerpo de la petición falta o no es un JSON válido.")]
+    [InlineData("", "multipart/form-data; boundary=corte", "No se pudo leer el formulario adjunto.")]
+    public void Un_dato_ilegible_se_explica_nombrando_lo_que_no_se_pudo_leer(
+        string clave, string? tipoDeContenido, string mensaje)
+    {
+        // Arrange
+        var contexto = Peticion(tipoDeContenido);
+        contexto.ModelState.AddModelError(clave, "Mensaje interno en inglés.");
+
+        // Act
+        var respuesta = ErrorHttp.DatoIlegible(contexto);
+
+        // Assert
+        ComprobarDatoIlegible(respuesta, mensaje);
+    }
+
+    [Fact]
+    public void Un_JSON_cortado_en_un_campo_no_se_explica_como_un_formato_incorrecto()
+    {
+        // Arrange: el lector deja la excepción de sintaxis dentro de la que lleva la ruta del campo
+        var contexto = Peticion("application/json");
+        contexto.ModelState.TryAddModelException("$.fecha", new JsonException("Sintaxis.", new JsonException()));
+
+        // Act
+        var respuesta = ErrorHttp.DatoIlegible(contexto);
+
+        // Assert
+        ComprobarDatoIlegible(respuesta, "El cuerpo de la petición falta o no es un JSON válido.");
+    }
+
+    [Fact]
+    public void Un_campo_que_se_leyo_bien_no_se_culpa()
+    {
+        // Arrange
+        var contexto = Peticion(null);
+        contexto.ModelState.SetModelValue("desde", "2027-03-10", "2027-03-10");
+        contexto.ModelState.AddModelError("hasta", "Mensaje interno en inglés.");
+
+        // Act
+        var respuesta = ErrorHttp.DatoIlegible(contexto);
+
+        // Assert
+        ComprobarDatoIlegible(respuesta, "La fecha 'hasta' debe tener el formato aaaa-MM-dd.");
+    }
+
+    private static ActionContext Peticion(string? tipoDeContenido)
+    {
+        var servicios = new ServiceCollection()
+            .AddSingleton<ProblemDetailsFactory, FabricaDeProblemas>()
+            .BuildServiceProvider();
+        var contexto = new DefaultHttpContext { RequestServices = servicios };
+        contexto.Request.ContentType = tipoDeContenido;
+
+        return new ActionContext { HttpContext = contexto };
+    }
+
+    private static void ComprobarDatoIlegible(IActionResult respuesta, string mensaje)
+    {
+        var json = Assert.IsType<JsonResult>(respuesta);
+        var problema = Assert.IsType<ProblemDetails>(json.Value);
+        Assert.Equal((400, "application/problem+json"), (json.StatusCode, json.ContentType));
+        Assert.Equal(("Datos no válidos", mensaje), (problema.Title, problema.Detail));
     }
 
     private sealed class Controlador : ControllerBase;

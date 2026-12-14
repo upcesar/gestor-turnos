@@ -5,7 +5,10 @@ using GestionTurnos.WebApi;
 // Raíz de composición: el único punto que conoce a Infra
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .ConfigureApiBehaviorOptions(options => options.InvalidModelStateResponseFactory = ErrorHttp.DatoIlegible)
+    // Conserva la excepción de lectura, para distinguir un JSON roto de un dato con mal formato
+    .AddJsonOptions(options => options.AllowInputFormatterExceptionMessages = false);
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
 builder.Services.AddInfra();
