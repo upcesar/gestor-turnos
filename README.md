@@ -198,7 +198,11 @@ Con el SDK y Node instalados. Sin ellos, ver las pruebas en contenedores.
 ```powershell
 # Windows, con PowerShell 7
 pwsh backend/coverage.ps1                        # unitarias, de arquitectura y de integración
+pwsh backend/coverage.ps1 -tipoPruebas UnitTest  # solo unitarias y de arquitectura, sin contenedores
+pwsh backend/coverage.ps1 -tipoPruebas IntegrationTest
 ```
+
+Con un solo tipo se informa su cobertura sin exigir el 100 %: para compilar y entregar cuentan los dos.
 
 ```bash
 # Linux y macOS
