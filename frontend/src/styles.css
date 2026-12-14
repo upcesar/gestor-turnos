@@ -1,1 +1,6 @@
-/* You can add global styles to this file, and also import other style files */
+/* Solo lo necesario para que se lea (sin diseño visual) */
+body { font-family: sans-serif; margin: 1rem; }
+label { display: inline-block; margin: 0 1rem 0.5rem 0; }
+table { border-collapse: collapse; margin-top: 0.5rem; }
+th, td { border: 1px solid #ccc; padding: 0.25rem 0.5rem; text-align: left; }
+[role='alert'] { color: #b00020; }

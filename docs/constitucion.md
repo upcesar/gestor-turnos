@@ -9,6 +9,7 @@ contradice, manda la constitución.
 | 1.1 | 2026-12-12 15:50 | Borrador | Separación de conceptos |
 | 1.2 | 2026-12-13 17:44 | Borrador | Result (ADR 000009) |
 | 1.3 | 2026-12-13 22:07 | Borrador | Fronteras (ADR 000016) |
+| 1.4 | 2026-12-13 23:58 | Borrador | Boy scout (ADR 000019) |
 
 ## 1. Alcance y plazo
 
@@ -23,6 +24,10 @@ Ante un conflicto gana el de número menor.
 2. **KISS:** entre dos soluciones que cumplen, la más simple de leer y de cambiar en directo.
 3. **SOLID:** guía el diseño orientado a objetos de lo que sí se construye. No justifica interfaces ni
    capas «por si acaso».
+
+Además, la **regla del boy scout**, subordinada a los tres principios: en los archivos que un plan toca, el
+código queda mejor de como estaba, sin cambiar su comportamiento, sin salir del alcance del plan ni
+contradecir un ADR. Lo que se vea fuera del alcance se anota, no se cambia.
 
 ## 3. Patrones
 

@@ -1,0 +1,10 @@
+<h2>Exportación</h2>
+
+<form [formGroup]="rango" (ngSubmit)="exportar()">
+  <label>Desde <input type="date" formControlName="desde" /></label>
+  <label>Hasta <input type="date" formControlName="hasta" /></label>
+  <button type="submit">Exportar</button>
+</form>
+@if (motivo()) {
+  <p role="alert">{{ motivo() }}</p>
+}

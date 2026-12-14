@@ -1,0 +1,33 @@
+<app-turno-form
+  [colaboradores]="colaboradores()"
+  [edicion]="edicion()"
+  [motivo]="motivoDeRechazo()"
+  (guardar)="guardar($event)"
+  (cancelar)="editar(null)"
+/>
+
+<h2>Turnos</h2>
+@if (cargando()) {
+  <p>Cargando turnos…</p>
+}
+@if (errorDeCarga()) {
+  <p role="alert">{{ errorDeCarga() }}</p>
+}
+@if (errorDeBorrado()) {
+  <p role="alert">{{ errorDeBorrado() }}</p>
+}
+@if (turnos(); as turnos) {
+  @if (turnos.length === 0) {
+    <p>No hay turnos.</p>
+  } @else {
+    <app-turno-table
+      [turnos]="turnos"
+      [colaboradores]="colaboradores() ?? []"
+      (editar)="editar($event)"
+      (borrar)="borrar($event)"
+    />
+  }
+}
+
+<app-importacion-turnos (importados)="recargar()" />
+<app-exportacion-turnos />

@@ -1,0 +1,32 @@
+<h2>Importación</h2>
+
+<label>Archivo Excel <input type="file" accept=".xlsx" (change)="elegir($event)" /></label>
+<button type="button" (click)="importar()">Importar</button>
+
+@if (motivo()) {
+  <p role="alert">{{ motivo() }}</p>
+}
+@if (informe(); as informe) {
+  <p>
+    Filas importadas: {{ informe.importadas.length }}. Filas fallidas:
+    {{ informe.fallidas.length }}.
+  </p>
+  @if (informe.fallidas.length > 0) {
+    <table>
+      <thead>
+        <tr>
+          <th>Fila</th>
+          <th>Motivo</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (fallida of informe.fallidas; track fallida.fila) {
+          <tr>
+            <td>{{ fallida.fila }}</td>
+            <td>{{ fallida.motivo }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+}

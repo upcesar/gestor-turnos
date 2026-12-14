@@ -7,7 +7,7 @@ interfaz en Angular.
 
 La API gestiona el alta, la consulta, la modificación y la baja de colaboradores y de turnos, sin admitir
 turnos solapados de un mismo colaborador, la importación y exportación de turnos en Excel y la señal de
-festivo en el listado. La interfaz Angular solo muestra un saludo.
+festivo en el listado. La interfaz Angular permite administrar los turnos.
 
 ## Cómo ejecutarlo
 
@@ -52,6 +52,16 @@ la fecha y `HH:mm` para las horas. El colaborador debe existir. Se admiten hasta
 `GET /api/turnos/exportacion?desde=2026-12-01&hasta=2026-12-31` descarga un `.xlsx` con las columnas de la
 importación, ordenado por inicio. Las dos fechas son obligatorias e inclusivas. Una exportación de más de
 10 000 filas no se puede volver a importar de una vez: hay que exportar rangos menores.
+
+## Interfaz
+
+Con la API en marcha, `npm start` (desde `frontend/`) abre la interfaz en `http://localhost:4200` y redirige
+`/api` a `http://localhost:5208` (`proxy.conf.json`). Es una sola pantalla: alta y edición de turnos,
+listado con la señal de festivo («Festivo», «No» o «Sin datos»), borrado con confirmación, importación y
+exportación.
+
+Los colaboradores se crean en Swagger (`POST /api/colaboradores`). Sin ninguno, el formulario muestra
+«No existen colaboradores».
 
 ## Festivos
 
@@ -165,6 +175,12 @@ Sobre los festivos:
 - `/health` informa la caída de Nager.Date como `Degraded`, sin marcar la API como caída.
 - Los términos de Nager.Date permiten uso privado o sin ánimo de lucro; el comercial exige patrocinio.
 
+Sobre la interfaz:
+
+- Una sola pantalla, sin rutas. Los componentes presentan, los servicios acceden a la API y los modelos
+  expresan el dominio.
+- El listado no se filtra: el rango de fechas solo sirve para exportar.
+
 ### Ambigüedades por confirmar
 
 - ¿Hace falta un endpoint para borrar de una vez los turnos de un colaborador? Hoy habría que borrarlos uno
@@ -174,7 +190,7 @@ Sobre los festivos:
 
 Todavía sin construir:
 
-- Pantallas de la interfaz.
+- Pantallas de colaboradores, y filtros o paginación en la interfaz.
 - Filtros del listado de turnos, zonas horarias, duración máxima y descansos entre turnos.
 - Contenedores para la API y la interfaz.
 - Paginación y autenticación.

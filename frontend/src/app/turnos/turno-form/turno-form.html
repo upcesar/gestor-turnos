@@ -1,0 +1,32 @@
+<h2>{{ edicion().turno ? 'Modificar turno' : 'Nuevo turno' }}</h2>
+
+@if (colaboradores()?.length === 0) {
+  <p>No existen colaboradores</p>
+} @else {
+  <form [formGroup]="formulario" (ngSubmit)="enviar()">
+    <label>
+      Colaborador
+      <select formControlName="colaboradorId">
+        <option value="" disabled>Elige un colaborador</option>
+        @for (colaborador of colaboradores(); track colaborador.id) {
+          <option [value]="colaborador.id">{{ colaborador.nombre }}</option>
+        }
+      </select>
+    </label>
+    <label>Fecha <input type="date" formControlName="fecha" /></label>
+    <label>Hora de inicio <input type="time" formControlName="horaInicio" /></label>
+    <label>Hora de fin <input type="time" formControlName="horaFin" /></label>
+
+    <button type="submit">Guardar</button>
+    @if (edicion().turno) {
+      <button type="button" (click)="cancelar.emit()">Cancelar</button>
+    }
+
+    @if (faltanDatos()) {
+      <p role="alert">Rellena todos los campos.</p>
+    }
+    @if (motivo()) {
+      <p role="alert">{{ motivo() }}</p>
+    }
+  </form>
+}
