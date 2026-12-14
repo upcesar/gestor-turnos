@@ -5,7 +5,7 @@
 param(
     # En blanco, las unitarias y las de integracion
     [ValidateSet('UnitTest', 'IntegrationTest', '')]
-    [string]$tipoPruebas = ''
+    [string]$TipoPruebas = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -22,8 +22,8 @@ try {
         '-p:ExcludeByAttribute=GeneratedCodeAttribute'
     )
 
-    $unitarias = $tipoPruebas -ne 'IntegrationTest'
-    $integracion = $tipoPruebas -ne 'UnitTest'
+    $unitarias = $TipoPruebas -ne 'IntegrationTest'
+    $integracion = $TipoPruebas -ne 'UnitTest'
 
     # Las unitarias van primero: solas no llegan al umbral, que se exige al unir las de integracion
     if ($unitarias) {
@@ -48,7 +48,7 @@ try {
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     }
 
-    if ($tipoPruebas) { Write-Host "Solo $($tipoPruebas): no se ha exigido el umbral de cobertura." }
+    if ($TipoPruebas) { Write-Host "Solo $($TipoPruebas): no se ha exigido el umbral de cobertura." }
 }
 finally {
     Pop-Location
