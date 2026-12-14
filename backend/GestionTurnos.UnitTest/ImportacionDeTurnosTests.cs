@@ -141,6 +141,8 @@ public class ImportacionDeTurnosTests
             Task.FromResult(Guardados.SingleOrDefault(t => t.Id == id));
         public Task<IReadOnlyList<Turno>> ListarCercanosAsync(Turno turno, CancellationToken ct) =>
             ListarAsync(ct);
+        public Task<IReadOnlyList<Turno>> ListarCandidatosAsync(RangoDeFechas rango, CancellationToken ct) =>
+            ListarAsync(ct);
         public void Agregar(Turno turno) => _pendientes.Add(turno);
         public void Borrar(Turno turno) => Guardados.Remove(turno);
 

@@ -23,6 +23,16 @@ public class TurnoRepository(GestionTurnosDbContext db) : ITurnoRepository
             .ToListAsync(ct);
     }
 
+    public async Task<IReadOnlyList<Turno>> ListarCandidatosAsync(RangoDeFechas rango, CancellationToken ct)
+    {
+        // La misma ventana que los cercanos: un turno dura menos de 24 horas
+        var desde = rango.Desde.ToDateTime(TimeOnly.MinValue).AddDays(-1);
+        var hasta = rango.Hasta.AddDays(1).ToDateTime(TimeOnly.MinValue);
+        return await db.Turnos.AsNoTracking()
+            .Where(t => t.Inicio > desde && t.Inicio < hasta)
+            .ToListAsync(ct);
+    }
+
     public void Agregar(Turno turno) => db.Turnos.Add(turno);
 
     public void Borrar(Turno turno) => db.Turnos.Remove(turno);
