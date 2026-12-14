@@ -7,7 +7,7 @@ namespace GestionTurnos.Aplicacion;
 /// <summary>Alta de turnos desde un archivo, validada fila a fila (ADR 000013).</summary>
 public class ImportacionDeTurnos(ITurnoReader reader, TurnoService turnos, IColaboradorRepository colaboradores)
 {
-    public const int MaximoDeFilas = 1000;
+    public const int MaximoDeFilas = 10_000;
     public const int MaximoDeBytes = 2 * 1024 * 1024;
 
     public async Task<Result<InformeDeImportacion>> ImportarAsync(Stream archivo, CancellationToken ct)

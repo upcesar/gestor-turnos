@@ -108,6 +108,23 @@ public class ImportacionDeTurnosTests
         Assert.Empty(_turnos.Guardados);
     }
 
+    [Theory]
+    [InlineData(1001, true)]
+    [InlineData(10_000, true)]
+    [InlineData(10_001, false)]
+    public async Task Se_admiten_hasta_10000_filas(int cuantas, bool admitido)
+    {
+        // Arrange
+        var filas = Enumerable.Range(2, cuantas)
+            .Select(numero => Fila(numero, _ana.Email, "09:00", "14:00")).ToArray();
+
+        // Act
+        var resultado = await Importar(filas);
+
+        // Assert
+        Assert.Equal(admitido, resultado.IsSuccess);
+    }
+
     private sealed class ReaderFijo(FilaDeImportacion[] filas) : ITurnoReader
     {
         public Result<List<FilaDeImportacion>> Leer(Stream archivo) => filas.ToList();
