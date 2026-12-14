@@ -1,4 +1,4 @@
-using GestionTurnos.Infra;
+using GestionTurnos.Infra.Apis;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Polly;
 using Polly.CircuitBreaker;

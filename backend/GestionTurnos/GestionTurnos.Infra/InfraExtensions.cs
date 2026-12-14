@@ -1,6 +1,9 @@
 using GestionTurnos.Dominio.Interfaces.Apis;
 using GestionTurnos.Dominio.Interfaces.Files;
 using GestionTurnos.Dominio.Interfaces.Repositories;
+using GestionTurnos.Infra.Apis;
+using GestionTurnos.Infra.Files.Excel;
+using GestionTurnos.Infra.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Http.Resilience;

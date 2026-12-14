@@ -1,4 +1,4 @@
-namespace GestionTurnos.Infra;
+namespace GestionTurnos.Infra.Files.Excel;
 
 /// <summary>Columnas del archivo de turnos, comunes a la importación y a la exportación.</summary>
 internal static class TurnoColumns

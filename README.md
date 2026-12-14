@@ -258,7 +258,7 @@ cada una comprueba un comportamiento y lo nombra.
 
 | Carpeta | Contenido |
 |---|---|
-| `backend/GestionTurnos` | API: capas `Dominio`, `Aplicacion`, `Infra` y `WebApi` |
+| `backend/GestionTurnos` | API: capas `Dominio`, `Aplicacion`, `Infra` y `WebApi`. `Infra` se divide en `Repositories` (base de datos), `Apis` (API externas) y `Files/Excel` (archivos Excel) |
 | `backend/GestionTurnos.UnitTest` | Reglas de dominio y dependencias entre capas |
 | `backend/GestionTurnos.IntegrationTest` | API y base de datos de extremo a extremo |
 | `frontend` | Interfaz Angular |

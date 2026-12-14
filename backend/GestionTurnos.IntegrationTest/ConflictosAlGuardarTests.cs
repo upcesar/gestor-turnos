@@ -3,7 +3,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using GestionTurnos.Dominio;
 using GestionTurnos.Dominio.Interfaces.Repositories;
-using GestionTurnos.Infra;
+using GestionTurnos.Infra.Repositories;
 using GestionTurnos.WebApi;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;

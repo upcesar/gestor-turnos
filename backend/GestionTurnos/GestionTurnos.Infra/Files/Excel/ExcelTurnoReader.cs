@@ -3,7 +3,7 @@ using ClosedXML.Excel;
 using GestionTurnos.Dominio;
 using GestionTurnos.Dominio.Interfaces.Files;
 
-namespace GestionTurnos.Infra;
+namespace GestionTurnos.Infra.Files.Excel;
 
 /// <summary>Lee los turnos de la primera hoja de un .xlsx (ADR 000014).</summary>
 public class ExcelTurnoReader(ILogger<ExcelTurnoReader> logger) : ITurnoReader

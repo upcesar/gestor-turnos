@@ -3,7 +3,7 @@ using GestionTurnos.Dominio.Interfaces.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 
-namespace GestionTurnos.Infra;
+namespace GestionTurnos.Infra.Repositories;
 
 public class ColaboradorRepository(GestionTurnosDbContext db) : IColaboradorRepository
 {

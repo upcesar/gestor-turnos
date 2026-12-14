@@ -1,7 +1,7 @@
 using ClosedXML.Excel;
 using GestionTurnos.Aplicacion;
 using GestionTurnos.Dominio.Interfaces.Files;
-using GestionTurnos.Infra;
+using GestionTurnos.Infra.Files.Excel;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace GestionTurnos.UnitTest;

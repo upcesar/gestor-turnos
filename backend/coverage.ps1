@@ -22,7 +22,7 @@ try {
             '**/Program.cs'
             '**/GestionTurnos.WebApi/*Controller.cs'
             '**/GestionTurnos.WebApi/*Contratos.cs'
-            '**/GestionTurnos.Infra/*Repository.cs'
+            '**/GestionTurnos.Infra/Repositories/*.cs'
             '**/GestionTurnos.Infra/GestionTurnosDbContext.cs'
             '**/GestionTurnos.Infra/PostgresErrors.cs'
             '**/GestionTurnos.Infra/InfraExtensions.cs'
@@ -30,7 +30,7 @@ try {
         # Reglas y formato del archivo; ErrorHttp guarda un caso que no llega por HTTP
         IntegrationTest = @(
             '**/GestionTurnos.Dominio/**/*.cs'
-            '**/GestionTurnos.Infra/ExcelTurno*.cs'
+            '**/GestionTurnos.Infra/Files/Excel/ExcelTurno*.cs'
             '**/GestionTurnos.WebApi/ErrorHttp.cs'
         )
     }

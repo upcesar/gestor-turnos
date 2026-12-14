@@ -1,7 +1,7 @@
 using ClosedXML.Excel;
 using GestionTurnos.Dominio.Interfaces.Files;
 
-namespace GestionTurnos.Infra;
+namespace GestionTurnos.Infra.Files.Excel;
 
 /// <summary>Escribe los turnos en un .xlsx que la importación puede leer (ADR 000014).</summary>
 public class ExcelTurnoWriter : ITurnoWriter
