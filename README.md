@@ -209,12 +209,12 @@ bash backend/coverage.sh UnitTest                # los mismos tipos que coverage
 bash backend/coverage.sh IntegrationTest
 ```
 
-Cada tipo por separado exige el 100 % de lo que le corresponde. Para compilar, entregar y desplegar cuentan las
-dos juntas, que miden todo el código salvo las migraciones y el generado.
+Cada tipo exige el 100 % de lo que le corresponde. Sin tipo se ejecutan los dos, cada uno con su umbral, y entre
+ambos miden todo el código salvo las migraciones y el generado.
 
 | Tipo | Qué deja fuera, además de lo anterior | Por qué |
 |---|---|---|
-| `UnitTest` | `WebApi`, `Program`, los repositorios, `GestionTurnosDbContext`, `PostgresErrors` e `InfraExtensions` | Necesitan HTTP o PostgreSQL, o solo registran dependencias |
+| `UnitTest` | Controladores, contratos, `Program`, los repositorios, `GestionTurnosDbContext`, `PostgresErrors` e `InfraExtensions` | Necesitan HTTP o PostgreSQL, o solo registran dependencias |
 | `IntegrationTest` | `Dominio`, `ExcelTurnoReader`, `ExcelTurnoWriter` y `ErrorHttp` | Reglas y formato del archivo son de las unitarias; `ErrorHttp` guarda un caso que no llega por HTTP |
 
 ```bash
@@ -249,9 +249,8 @@ Se exige el 100 % de líneas y ramas, y en la interfaz también de funciones y s
 ([ADR 000026](docs/adr/2026.12.14-000026-cobertura-exigida.md)). La cifra no mide la calidad de las pruebas:
 cada una comprueba un comportamiento y lo nombra.
 
-- **API:** `coverage.ps1` y `coverage.sh` unen con `coverlet.msbuild` las unitarias y las de integración,
-  rama a rama, y dejan los informes en `backend/TestResults/coverage`. Excluyen las migraciones y el código
-  generado.
+- **API:** `coverage.ps1` y `coverage.sh` miden con `coverlet.msbuild` y dejan un informe por tipo en
+  `backend/TestResults/coverage`.
 - **Interfaz:** `ng test` mide todos los `.ts` de `src`, tengan pruebas o no. Excluye `main.ts` y las
   propias pruebas (`angular.json`).
 

@@ -1,17 +1,16 @@
 #!/usr/bin/env bash
-# Ejecuta las pruebas, une la cobertura de las unitarias y las de integración y exige el 100 % (ADR 000026).
-# Uso: coverage.sh [UnitTest|IntegrationTest]. Sin argumento, los dos tipos. Cada tipo por separado exige el 100 % de lo
-# que le corresponde: las unitarias, lo que se prueba sin base de datos ni HTTP; las de integración, la API y la
-# persistencia.
-# Es la versión para Bash de coverage.ps1: un cambio en las opciones se hace en los dos (ADR 000027).
+# Ejecuta las pruebas y exige el 100 % de cobertura a cada tipo sobre lo que le corresponde (ADR 000026).
+# Uso: coverage.sh [UnitTest|IntegrationTest]. Sin argumento ejecuta los dos, y entre ambos miden todo el código.
+# Las unitarias responden de lo que se prueba sin base de datos ni HTTP; las de integración, de la API y la
+# persistencia. Es la versión para Bash de coverage.ps1: un cambio en las opciones se hace en los dos (ADR 000027).
 set -euo pipefail
 cd "$(dirname "$0")"
 
-tipo_pruebas="${1:-}"
-case "$tipo_pruebas" in
-  "" | UnitTest | IntegrationTest) ;;
+case "${1:-}" in
+  "") tipos=(UnitTest IntegrationTest) ;;
+  UnitTest | IntegrationTest) tipos=("$1") ;;
   *)
-    echo "Tipo de pruebas no válido: '$tipo_pruebas'. Usa UnitTest, IntegrationTest o nada." >&2
+    echo "Tipo de pruebas no válido: '$1'. Usa UnitTest, IntegrationTest o nada." >&2
     exit 2
     ;;
 esac
@@ -19,49 +18,45 @@ esac
 informes=TestResults/coverage
 rm -rf "$informes"
 
-excluidos="**/Migrations/*.cs%2c**/obj/**/*.cs"
-# Solo al medir un tipo por separado. Con las dos se mide todo: la unión cuenta lo que cada una cubre aquí
-if [[ "$tipo_pruebas" == UnitTest ]]; then
-  excluidos+="%2c**/Program.cs"
-  excluidos+="%2c**/GestionTurnos.WebApi/*.cs"
-  excluidos+="%2c**/GestionTurnos.Infra/*Repository.cs"
-  excluidos+="%2c**/GestionTurnos.Infra/GestionTurnosDbContext.cs"
-  excluidos+="%2c**/GestionTurnos.Infra/PostgresErrors.cs"
-  excluidos+="%2c**/GestionTurnos.Infra/InfraExtensions.cs"
-elif [[ "$tipo_pruebas" == IntegrationTest ]]; then
-  # Reglas y formato del archivo son de las unitarias; ErrorHttp guarda un caso que no llega por HTTP
-  excluidos+="%2c**/GestionTurnos.Dominio/**/*.cs"
-  excluidos+="%2c**/GestionTurnos.Infra/ExcelTurno*.cs"
-  excluidos+="%2c**/GestionTurnos.WebApi/ErrorHttp.cs"
-fi
+# Lo que cada tipo deja fuera, un patrón por línea. Ningún archivo puede estar en las dos listas: quedaría sin medir
+fuera() {
+  case "$1" in
+    # Necesitan HTTP o PostgreSQL, o solo registran dependencias
+    UnitTest)
+      printf '%s\n' \
+        "**/Program.cs" \
+        "**/GestionTurnos.WebApi/*Controller.cs" \
+        "**/GestionTurnos.WebApi/*Contratos.cs" \
+        "**/GestionTurnos.Infra/*Repository.cs" \
+        "**/GestionTurnos.Infra/GestionTurnosDbContext.cs" \
+        "**/GestionTurnos.Infra/PostgresErrors.cs" \
+        "**/GestionTurnos.Infra/InfraExtensions.cs"
+      ;;
+    # Reglas y formato del archivo; ErrorHttp guarda un caso que no llega por HTTP
+    IntegrationTest)
+      printf '%s\n' \
+        "**/GestionTurnos.Dominio/**/*.cs" \
+        "**/GestionTurnos.Infra/ExcelTurno*.cs" \
+        "**/GestionTurnos.WebApi/ErrorHttp.cs"
+      ;;
+  esac
+}
 
-# coverlet resuelve las rutas desde la carpeta de cada proyecto de pruebas
-comunes=(
-  -p:CollectCoverage=true
-  "-p:Include=[GestionTurnos]*"
-  "-p:ExcludeByFile=$excluidos"
-  -p:ExcludeByAttribute=GeneratedCodeAttribute
-)
-umbral=(
-  -p:Threshold=100
-  "-p:ThresholdType=line%2cbranch"
-  -p:ThresholdStat=total
-)
+for tipo in "${tipos[@]}"; do
+  excluidos="**/Migrations/*.cs%2c**/obj/**/*.cs"
+  while read -r patron; do
+    excluidos+="%2c$patron"
+  done < <(fuera "$tipo")
 
-# Las unitarias van primero: solas no llegan al umbral, que se exige al unir las de integración
-if [[ "$tipo_pruebas" != IntegrationTest ]]; then
-  opciones=("${comunes[@]}" "-p:CoverletOutput=../$informes/unit.json")
-  [[ "$tipo_pruebas" != UnitTest ]] || opciones+=("${umbral[@]}")
-  dotnet test GestionTurnos.UnitTest "${opciones[@]}"
-fi
-
-if [[ "$tipo_pruebas" != UnitTest ]]; then
-  opciones=(
-    "${comunes[@]}"
-    "-p:CoverletOutput=../$informes/"
-    "-p:CoverletOutputFormat=json%2ccobertura"
-    "${umbral[@]}"
-  )
-  [[ -n "$tipo_pruebas" ]] || opciones+=("-p:MergeWith=../$informes/unit.json")
-  dotnet test GestionTurnos.IntegrationTest "${opciones[@]}"
-fi
+  # coverlet resuelve las rutas desde la carpeta de cada proyecto de pruebas
+  dotnet test "GestionTurnos.$tipo" \
+    -p:CollectCoverage=true \
+    "-p:Include=[GestionTurnos]*" \
+    "-p:ExcludeByFile=$excluidos" \
+    -p:ExcludeByAttribute=GeneratedCodeAttribute \
+    "-p:CoverletOutput=../$informes/$tipo" \
+    "-p:CoverletOutputFormat=json%2ccobertura" \
+    -p:Threshold=100 \
+    "-p:ThresholdType=line%2cbranch" \
+    -p:ThresholdStat=total
+done
