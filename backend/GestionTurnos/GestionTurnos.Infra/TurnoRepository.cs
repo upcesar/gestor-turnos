@@ -1,4 +1,5 @@
 using GestionTurnos.Aplicacion;
+using GestionTurnos.Aplicacion.Interfaces.Repositories;
 using GestionTurnos.Dominio;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;

@@ -1,4 +1,6 @@
 using GestionTurnos.Aplicacion;
+using GestionTurnos.Aplicacion.Interfaces.Files;
+using GestionTurnos.Aplicacion.Interfaces.Repositories;
 using GestionTurnos.Dominio;
 
 namespace GestionTurnos.UnitTest;
