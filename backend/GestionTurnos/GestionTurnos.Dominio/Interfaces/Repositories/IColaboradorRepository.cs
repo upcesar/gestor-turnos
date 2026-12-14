@@ -1,3 +1,5 @@
+using GestionTurnos.Dominio.Entities;
+
 namespace GestionTurnos.Dominio.Interfaces.Repositories;
 
 /// <summary>Frontera con el almacenamiento de colaboradores.</summary>

@@ -1,4 +1,6 @@
-namespace GestionTurnos.Dominio;
+using GestionTurnos.Dominio.ValueObjects;
+
+namespace GestionTurnos.Dominio.Entities;
 
 /// <summary>Franja de trabajo de un colaborador, en su hora local (ADR 000010).</summary>
 public class Turno

@@ -1,5 +1,6 @@
 using GestionTurnos.Aplicacion;
 using GestionTurnos.Dominio;
+using GestionTurnos.Dominio.Entities;
 using GestionTurnos.Dominio.Interfaces.Files;
 
 namespace GestionTurnos.UnitTest;
@@ -12,7 +13,7 @@ public class ExportacionDeTurnosTests
     private readonly WriterQueRecuerda _writer = new();
 
     private Turno Turno(Colaborador colaborador, DateOnly fecha, int desde, int hasta) =>
-        Dominio.Turno.Crear(colaborador.Id, fecha, new TimeOnly(desde, 0), new TimeOnly(hasta, 0)).Value;
+        Dominio.Entities.Turno.Crear(colaborador.Id, fecha, new TimeOnly(desde, 0), new TimeOnly(hasta, 0)).Value;
 
     private ExportacionDeTurnos Exportacion(params Turno[] turnos) =>
         new(new TurnosGuardados(turnos), new ColaboradoresGuardados(_ana, _eva), _writer);

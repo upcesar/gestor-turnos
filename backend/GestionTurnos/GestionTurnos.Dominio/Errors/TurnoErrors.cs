@@ -1,4 +1,4 @@
-namespace GestionTurnos.Dominio;
+namespace GestionTurnos.Dominio.Errors;
 
 /// <summary>Reglas de turnos que dependen de lo almacenado.</summary>
 public static class TurnoErrors

@@ -1,4 +1,5 @@
 using GestionTurnos.Dominio;
+using GestionTurnos.Dominio.Entities;
 using GestionTurnos.Dominio.Interfaces.Files;
 using GestionTurnos.Dominio.Interfaces.Repositories;
 

@@ -1,4 +1,4 @@
-using GestionTurnos.Dominio;
+using GestionTurnos.Dominio.Entities;
 using NetArchTest.Rules;
 
 namespace GestionTurnos.UnitTest;

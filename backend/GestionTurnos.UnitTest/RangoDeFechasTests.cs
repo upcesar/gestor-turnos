@@ -1,4 +1,6 @@
 using GestionTurnos.Dominio;
+using GestionTurnos.Dominio.Entities;
+using GestionTurnos.Dominio.ValueObjects;
 
 namespace GestionTurnos.UnitTest;
 

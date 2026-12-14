@@ -1,6 +1,7 @@
 using System.Net.Mail;
+using GestionTurnos.Dominio.ValueObjects;
 
-namespace GestionTurnos.Dominio;
+namespace GestionTurnos.Dominio.Entities;
 
 /// <summary>Persona con nombre, email y país a la que se asignan turnos.</summary>
 public class Colaborador
