@@ -1,6 +1,6 @@
 ---
 name: ajustar-plan
-description: Usar cuando se pida ajustar, corregir o aplicar las notas de revisión de un plan existente.
+description: Usar cuando se pida ajustar, corregir o aplicar las notas de revisión de un plan existente o de la constitución (docs/constitucion.md).
 ---
 
 # Ajustar plan
@@ -17,3 +17,25 @@ description: Usar cuando se pida ajustar, corregir o aplicar las notas de revisi
    de 4 palabras como máximo).
 6. Regenera el PDF con `python scripts/generar_pdf.py <plan.md>`; si falla, dilo.
 7. Informa lo aplicado y que el siguiente paso es `/revisar-plan <ruta>`.
+
+## Estado de la constitución
+
+En cada ajuste de un plan, mira la última fila de la tabla de versiones de `docs/constitucion.md`. Si no
+está en «Aprobado», dilo en el informe:
+
+- **Con notas sin aplicar:** indica `/ajustar-plan docs/constitucion.md`.
+- **Sin notas:** pregunta a la persona si la aprueba tal como está. Con el sí, crea el ADR, añádelo al
+  índice y añade una fila (versión +0.1, fecha y hora reales, «Aprobado»), sin cambiar ningún artículo ni
+  las filas anteriores. Con el no, o sin respuesta, no la toques.
+
+La aprobación la decide la persona. No cambia el ajuste ni el estado del plan.
+
+## Ajustar la constitución por su ruta
+
+Con `/ajustar-plan docs/constitucion.md`, se ajusta la constitución y no un plan. Valen los pasos 2 a 4,
+con estas diferencias:
+
+- Cambiarla exige un ADR que explique el motivo (artículo 11): créalo y añádelo al índice.
+- La fila nueva queda en «Borrador».
+- No se genera PDF.
+- El siguiente paso es `/revisar-plan docs/constitucion.md`.
