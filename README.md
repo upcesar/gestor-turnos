@@ -228,7 +228,8 @@ cd frontend && npx ng test --watch=false         # en cualquier sistema
 `dotnet test` sigue sirviendo para probar la API sin medir.
 
 Las de integración levantan su propio PostgreSQL con Testcontainers, así que necesitan el motor de
-contenedores. No se han probado con Docker. Ninguna prueba llama a la API de festivos real.
+contenedores. Se han ejecutado con Podman y, dentro de `backend-tests`, también con Docker. Ninguna prueba llama
+a la API de festivos real.
 
 Con Podman sin privilegios en WSL2 y las pruebas lanzadas desde Windows, abre la API de Podman en otra
 terminal de la distribución y ciérrala al terminar:
@@ -282,8 +283,10 @@ Decididas hasta ahora:
 - Backend en un proyecto con las capas en carpetas, con controladores de Web API.
 - PostgreSQL; pruebas de integración con Testcontainers.
 - El email del colaborador es único, sin distinguir mayúsculas.
+- El nombre del colaborador admite hasta 100 caracteres y el email hasta 254; el límite se comprueba en el dominio.
 - El país es un código ISO de dos letras; solo se valida el formato y se guarda en mayúsculas.
 - Las reglas de negocio incumplidas se devuelven con un `Result` propio, no con excepciones.
+- Un dato que la API no puede leer, como una fecha mal formada, se explica en español nombrando el campo.
 
 Sobre los turnos:
 
@@ -346,19 +349,19 @@ Sobre la cobertura:
 - Se exige el 100 % al compilar y al desplegar, sin opción para saltarlo.
 - Hay un script por sistema: `coverage.ps1` en Windows y `coverage.sh` en Linux, macOS y el contenedor.
 
-### Ambigüedades por confirmar
-
-- ¿Hace falta un endpoint para borrar de una vez los turnos de un colaborador? Hoy habría que borrarlos uno
-  a uno antes de darlo de baja. No se construye mientras no se confirme.
-
 ## Fuera de alcance
 
-Todavía sin construir:
+El enunciado pide un alcance recortado y explicado. Se dejó fuera lo que ningún requisito pide.
 
-- Pantallas de colaboradores, y filtros o paginación en la interfaz.
-- Filtros del listado de turnos, zonas horarias, duración máxima y descansos entre turnos.
-- Despliegue en un servidor, certificados de una autoridad, registro de imágenes e integración continua.
-- Paginación y autenticación.
+| Qué | Por qué |
+|---|---|
+| Pantallas de colaboradores | La interfaz pedida es la de turnos; los colaboradores se gestionan por la API, en Swagger |
+| Filtros y paginación, en la interfaz y en el listado de la API | No se piden; el único filtro pedido es el rango de la exportación |
+| Borrar de una vez los turnos de un colaborador | No se pide. Para darlo de baja hay que borrarlos uno a uno, a propósito, para no perder turnos por error |
+| Zonas horarias | La fecha y las horas son locales del colaborador, que es como se planifica un turno |
+| Duración máxima y descanso entre turnos | Son reglas laborales que dependen de cada país y el enunciado solo pide evitar solapes |
+| Autenticación | No se pide y la aplicación se publica solo en el propio equipo |
+| Despliegue en un servidor, certificados de una autoridad, registro de imágenes e integración continua | El enunciado pide levantar en local con un único comando |
 
 ## Cómo se trabaja
 
