@@ -59,7 +59,13 @@ sudo cp certs/localhost.crt /usr/local/share/ca-certificates/gestor-turnos.crt &
 sudo rm /usr/local/share/ca-certificates/gestor-turnos.crt && sudo update-ca-certificates --fresh
 ```
 
-Estos comandos no se han probado. Firefox, y algunos navegadores en Linux, usan su propio almacén. El
+Después de confiar en él, reinicia el navegador por completo, por ejemplo con `edge://restart` o
+`chrome://restart`. Cerrar solo la ventana puede no bastar. El certificado se añade en el sistema donde está
+el navegador: con la aplicación en WSL y el navegador en Windows, usa los comandos de Windows. Los de Linux
+ejecutados en WSL solo afectan a WSL.
+
+En Edge sobre Windows se ha comprobado el comando para confiar; los de quitarlo, macOS y Linux no se han
+probado. Firefox, y algunos navegadores en Linux, usan su propio almacén. El
 certificado caduca a los 825 días: borra `certs/` y vuelve a levantar.
 
 ### Credenciales
