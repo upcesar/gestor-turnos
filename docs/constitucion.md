@@ -11,6 +11,7 @@ contradice, manda la constitución.
 | 1.3 | 2026-12-13 22:07 | Borrador | Fronteras (ADR 000016) |
 | 1.4 | 2026-12-13 23:58 | Borrador | Boy scout (ADR 000019) |
 | 1.5 | 2026-12-14 01:56 | Borrador | Cobertura (ADR 000026) |
+| 1.6 | 2026-12-14 05:04 | Aprobado | Aprobación (ADR 000030) |
 
 ## 1. Alcance y plazo
 
