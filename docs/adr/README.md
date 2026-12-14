@@ -39,6 +39,7 @@
 | [2026.12.14-000026 Cobertura de pruebas exigida](2026.12.14-000026-cobertura-exigida.md) | Aceptado |
 | [2026.12.14-000027 Un script de cobertura por sistema](2026.12.14-000027-cobertura-en-powershell.md) | Aceptado |
 | [2026.12.14-000028 Carpetas de Infra según con qué se comunican](2026.12.14-000028-organizacion-de-infra.md) | Aceptado |
+| [2026.12.14-000029 Carpetas del dominio según el tipo de objeto](2026.12.14-000029-carpetas-del-dominio.md) | Aceptado |
 
 ## Decisiones pendientes
 
