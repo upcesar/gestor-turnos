@@ -78,6 +78,20 @@ public class ImportacionDeTurnosTests
         Assert.Single(informe.Importadas);
     }
 
+    [Fact]
+    public async Task Una_fila_con_un_dato_ilegible_falla_con_el_motivo_de_la_lectura()
+    {
+        // Arrange
+        var motivo = new Error(ErrorType.Validation, "La fecha no tiene un formato válido.");
+        var fila = new FilaDeImportacion(2, _ana.Email, null, new TimeOnly(9, 0), new TimeOnly(14, 0), motivo);
+
+        // Act
+        var informe = (await Importar(fila)).Value;
+
+        // Assert
+        Assert.Equal(new FilaFallida(2, motivo.Message), Assert.Single(informe.Fallidas));
+    }
+
     [Theory]
     [InlineData(null, "El email del colaborador es obligatorio.")]
     [InlineData("eva@ejemplo.com", "No existe un colaborador con el email eva@ejemplo.com.")]

@@ -89,6 +89,38 @@ public class ColaboradoresApiTests(ApiFactory api) : IClassFixture<ApiFactory>
             "Datos no válidos", "El nombre del colaborador es obligatorio.");
     }
 
+    [Theory]
+    [InlineData(null, "eva@ejemplo.com", "ES", "El nombre del colaborador es obligatorio.")]
+    [InlineData("Eva", null, "ES", "El email del colaborador no es válido.")]
+    [InlineData("Eva", "eva@ejemplo.com", null, "El país debe ser un código de dos letras, por ejemplo ES.")]
+    public async Task Modificar_sin_alguno_de_los_datos_devuelve_400_con_el_motivo(
+        string? nombre, string? email, string? pais, string motivo)
+    {
+        // Arrange
+        var creado = await CrearColaborador();
+
+        // Act
+        var respuesta = await _cliente.PutAsJsonAsync($"{Ruta}/{creado.Id}", new { nombre, email, pais });
+
+        // Assert
+        await ComprobarProblema(respuesta, HttpStatusCode.BadRequest, "Datos no válidos", motivo);
+    }
+
+    [Theory]
+    [InlineData(null, "ES", "El email del colaborador no es válido.")]
+    [InlineData("eva@ejemplo.com", null, "El país debe ser un código de dos letras, por ejemplo ES.")]
+    public async Task Crear_sin_email_o_sin_pais_devuelve_400_con_el_motivo(string? email, string? pais, string motivo)
+    {
+        // Arrange
+        var peticion = new { nombre = "Eva", email, pais };
+
+        // Act
+        var respuesta = await _cliente.PostAsJsonAsync(Ruta, peticion);
+
+        // Assert
+        await ComprobarProblema(respuesta, HttpStatusCode.BadRequest, "Datos no válidos", motivo);
+    }
+
     [Fact]
     public async Task Crear_con_un_email_ya_usado_con_otras_mayusculas_devuelve_409()
     {
@@ -229,6 +261,21 @@ public class ColaboradoresApiTests(ApiFactory api) : IClassFixture<ApiFactory>
         // Assert: el resultado que la API traduce a 409
         Assert.Equal(ErrorType.Conflict, resultado.Error?.Type);
         Assert.Contains(email, resultado.Error!.Message);
+    }
+
+    [Fact]
+    public async Task Un_guardado_cancelado_no_se_presenta_como_una_regla_incumplida()
+    {
+        // Arrange
+        await using var scope = api.Services.CreateAsyncScope();
+        var repository = scope.ServiceProvider.GetRequiredService<IColaboradorRepository>();
+        repository.Agregar(Colaborador.Crear("Eva", NuevoEmail(), "ES").Value);
+
+        // Act
+        var guardar = () => repository.GuardarAsync(new CancellationToken(canceled: true));
+
+        // Assert
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(guardar);
     }
 
     [Fact]

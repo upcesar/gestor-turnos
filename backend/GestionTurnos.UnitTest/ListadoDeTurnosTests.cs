@@ -47,6 +47,20 @@ public class ListadoDeTurnosTests
         Assert.Null(senal);
     }
 
+    [Fact]
+    public async Task De_un_turno_cuyo_colaborador_no_esta_no_se_sabe_si_coincide()
+    {
+        // Arrange: sin colaborador no hay país, así que no se consultan festivos
+        var turno = Turno.Crear(_ana.Id, new DateOnly(2026, 12, 25), new TimeOnly(9, 0), new TimeOnly(14, 0)).Value;
+        var listado = new ListadoDeTurnos(new Turnos(turno), new Colaboradores(), new FestivosPorAnio([]));
+
+        // Act
+        var listados = await listado.ListarAsync(CancellationToken.None);
+
+        // Assert
+        Assert.Null(Assert.Single(listados).CoincideConFestivo);
+    }
+
     private sealed class FestivosPorAnio(Dictionary<int, IReadOnlyList<Festivo>?> porAnio) : IFestivoClient
     {
         public Task<IReadOnlyList<Festivo>?> ObtenerAsync(Pais pais, int anio, CancellationToken ct) =>

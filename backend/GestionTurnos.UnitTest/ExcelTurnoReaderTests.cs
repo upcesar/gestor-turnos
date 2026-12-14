@@ -128,6 +128,71 @@ public class ExcelTurnoReaderTests
         Assert.NotNull(Assert.Single(_logger.Excepciones));
     }
 
+    [Fact]
+    public void Una_fila_sin_email_llega_sin_el_para_que_lo_explique_la_importacion()
+    {
+        // Arrange
+        object?[] fila = [null, "2026-12-15", "09:00", "14:00"];
+
+        // Act
+        var leida = Assert.Single(Leer(Encabezados, fila).Value);
+
+        // Assert
+        Assert.Null(leida.Email);
+        Assert.Null(leida.Error);
+    }
+
+    [Fact]
+    public void Se_lee_la_hora_de_una_celda_con_fecha_y_hora()
+    {
+        // Arrange
+        object?[] fila = ["ana@ejemplo.com", "2026-12-15",
+            new DateTime(2026, 12, 15, 9, 0, 0), new DateTime(2026, 12, 15, 14, 0, 0)];
+
+        // Act
+        var filas = Leer(Encabezados, fila).Value;
+
+        // Assert
+        Assert.Equal(Esperada(2), Assert.Single(filas));
+    }
+
+    [Theory]
+    [InlineData(25)]
+    [InlineData(-1)]
+    public void Una_duracion_que_no_es_una_hora_del_dia_hace_fallar_su_fila(int horas)
+    {
+        // Arrange
+        object?[] fila = ["ana@ejemplo.com", "2026-12-15", TimeSpan.FromHours(horas), "14:00"];
+
+        // Act
+        var leida = Assert.Single(Leer(Encabezados, fila).Value);
+
+        // Assert
+        Assert.StartsWith("La hora de inicio no tiene un formato válido", leida.Error!.Message);
+    }
+
+    [Fact]
+    public void De_una_formula_se_toma_el_resultado_guardado()
+    {
+        // Arrange
+        using var libro = new XLWorkbook();
+        var hoja = libro.AddWorksheet("Turnos");
+        hoja.Cell("A1").InsertData(new[] { Encabezados });
+        hoja.Cell("A2").FormulaA1 = "LOWER(\"ANA@EJEMPLO.COM\")";
+        hoja.Cell("B2").Value = "2026-12-15";
+        hoja.Cell("C2").Value = "09:00";
+        hoja.Cell("D2").Value = "14:00";
+        var archivo = new MemoryStream();
+        libro.SaveAs(archivo, new SaveOptions { EvaluateFormulasBeforeSaving = true });
+        archivo.Position = 0;
+
+        // Act
+        var filas = new ExcelTurnoReader(_logger).Leer(archivo).Value;
+
+        // Assert
+        Assert.Equal(Esperada(2), Assert.Single(filas));
+    }
+
     private sealed class LoggerDePrueba : ILogger<ExcelTurnoReader>
     {
         public List<Exception?> Excepciones { get; } = [];
