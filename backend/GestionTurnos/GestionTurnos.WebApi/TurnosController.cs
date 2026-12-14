@@ -1,5 +1,6 @@
 using GestionTurnos.Aplicacion;
 using GestionTurnos.Dominio;
+using GestionTurnos.Dominio.Errors;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GestionTurnos.WebApi;

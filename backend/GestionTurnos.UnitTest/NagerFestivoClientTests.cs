@@ -1,7 +1,7 @@
 using System.Net;
 using System.Text;
-using GestionTurnos.Dominio;
 using GestionTurnos.Dominio.Interfaces.Apis;
+using GestionTurnos.Dominio.ValueObjects;
 using GestionTurnos.Infra;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;

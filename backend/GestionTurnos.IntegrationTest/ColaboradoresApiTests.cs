@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using GestionTurnos.Dominio;
+using GestionTurnos.Dominio.Entities;
 using GestionTurnos.Dominio.Interfaces.Repositories;
 using GestionTurnos.WebApi;
 using Microsoft.AspNetCore.Mvc;

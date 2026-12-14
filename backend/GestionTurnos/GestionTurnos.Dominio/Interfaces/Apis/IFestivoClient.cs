@@ -1,3 +1,5 @@
+using GestionTurnos.Dominio.ValueObjects;
+
 namespace GestionTurnos.Dominio.Interfaces.Apis;
 
 /// <summary>Frontera con la API de festivos.</summary>

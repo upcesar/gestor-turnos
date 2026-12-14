@@ -1,3 +1,6 @@
+using GestionTurnos.Dominio.Entities;
+using GestionTurnos.Dominio.ValueObjects;
+
 namespace GestionTurnos.Dominio.Interfaces.Repositories;
 
 /// <summary>Frontera con el almacenamiento de turnos.</summary>

@@ -1,6 +1,6 @@
 using System.Net.Http.Json;
-using GestionTurnos.Dominio;
 using GestionTurnos.Dominio.Interfaces.Apis;
+using GestionTurnos.Dominio.ValueObjects;
 using Microsoft.Extensions.Caching.Memory;
 
 namespace GestionTurnos.Infra.Apis;

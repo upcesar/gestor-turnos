@@ -1,5 +1,5 @@
 using GestionTurnos.Aplicacion;
-using GestionTurnos.Dominio;
+using GestionTurnos.Dominio.Entities;
 
 namespace GestionTurnos.WebApi;
 

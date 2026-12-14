@@ -1,4 +1,6 @@
-namespace GestionTurnos.Dominio;
+using GestionTurnos.Dominio.Entities;
+
+namespace GestionTurnos.Dominio.ValueObjects;
 
 /// <summary>Fechas inicial y final, ambas incluidas, de una exportación (ADR 000015).</summary>
 public sealed record RangoDeFechas

@@ -1,4 +1,5 @@
-using GestionTurnos.Dominio;
+using GestionTurnos.Dominio.Entities;
+using GestionTurnos.Dominio.ValueObjects;
 using Microsoft.EntityFrameworkCore;
 
 namespace GestionTurnos.Infra;

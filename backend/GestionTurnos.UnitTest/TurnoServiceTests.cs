@@ -1,5 +1,7 @@
 using GestionTurnos.Aplicacion;
 using GestionTurnos.Dominio;
+using GestionTurnos.Dominio.Entities;
+using GestionTurnos.Dominio.Errors;
 
 namespace GestionTurnos.UnitTest;
 
