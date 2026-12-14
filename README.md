@@ -95,7 +95,11 @@ pwsh scripts/deploy.ps1        # Windows
 ./scripts/deploy.sh            # Linux y macOS
 ```
 
-Reconstruyen las imágenes, levantan los contenedores y terminan con error si alguno no queda sano.
+Primero ejecutan las pruebas en contenedores y, si alguna falla o la cobertura no llega al 100 %, terminan
+con error sin tocar lo que esté en marcha. No hay opción para saltarlas. Después reconstruyen las imágenes,
+levantan los contenedores y terminan con error si alguno no queda sano. Con Podman indican a las pruebas su
+socket si `CONTAINER_SOCKET` no está definida. `docker-compose up` no ejecuta pruebas.
+
 `deploy.ps1` usa Docker o Podman de Windows y, si no hay ninguno, Podman en WSL; con `-Distro` se elige la
 distribución. `deploy.sh` se ha probado en WSL, no en macOS.
 
@@ -133,7 +137,8 @@ docker-compose run --build --rm frontend-tests
 docker-compose run --build --rm backend-tests
 ```
 
-Las de integración crean su PostgreSQL con Testcontainers, así que `backend-tests` recibe el socket del motor.
+Los dos miden la cobertura y terminan con error si no llega al 100 %. Las de integración crean su PostgreSQL
+con Testcontainers, así que `backend-tests` recibe el socket del motor.
 Ese contenedor puede controlar todos los contenedores del equipo mientras se ejecuta. Con Podman sin
 privilegios hay que indicar su socket:
 
@@ -191,9 +196,11 @@ impide arrancar.
 Con el SDK y Node instalados. Sin ellos, ver las pruebas en contenedores.
 
 ```bash
-cd backend && dotnet test GestionTurnos.slnx      # unitarias, de arquitectura y de integración
-cd frontend && npx ng test --watch=false
+bash backend/coverage.sh                         # unitarias, de arquitectura y de integración
+(cd frontend && npx ng test --watch=false)
 ```
+
+En Windows, `coverage.sh` se ejecuta con Git Bash. `dotnet test` sigue sirviendo para probar sin medir.
 
 Las de integración levantan su propio PostgreSQL con Testcontainers, así que necesitan el motor de
 contenedores. No se han probado con Docker. Ninguna prueba llama a la API de festivos real.
@@ -206,14 +213,25 @@ podman system service --time=0 tcp://127.0.0.1:2375
 ```
 
 Esa API no tiene autenticación: cualquier proceso del equipo puede usarla mientras está abierta. Después,
-en PowerShell:
+en Git Bash:
 
-```powershell
-$env:DOCKER_HOST = "tcp://127.0.0.1:2375"
-$env:TESTCONTAINERS_RYUK_DISABLED = "true"       # Ryuk no arranca en Podman sin privilegios
-$env:TESTCONTAINERS_HOST_OVERRIDE = "localhost"  # los puertos publicados no responden en 127.0.0.1
-dotnet test backend/GestionTurnos.slnx
+```bash
+export DOCKER_HOST=tcp://127.0.0.1:2375
+export TESTCONTAINERS_RYUK_DISABLED=true       # Ryuk no arranca en Podman sin privilegios
+export TESTCONTAINERS_HOST_OVERRIDE=localhost  # los puertos publicados no responden en 127.0.0.1
+bash backend/coverage.sh
 ```
+
+### Cobertura
+
+Se exige el 100 % de líneas y ramas, y en la interfaz también de funciones y sentencias
+([ADR 000026](docs/adr/2026.12.14-000026-cobertura-exigida.md)). La cifra no mide la calidad de las pruebas:
+cada una comprueba un comportamiento y lo nombra.
+
+- **API:** `coverage.sh` une con `coverlet.msbuild` las unitarias y las de integración, rama a rama, y deja
+  los informes en `backend/TestResults/coverage`. Excluye las migraciones y el código generado.
+- **Interfaz:** `ng test` mide todos los `.ts` de `src`, tengan pruebas o no. Excluye `main.ts` y las
+  propias pruebas (`angular.json`).
 
 ## Estructura
 
@@ -297,6 +315,10 @@ Sobre los contenedores:
 - El despliegue es local, con un script de PowerShell y otro de Bash.
 - Las pruebas también se ejecutan en contenedores; las de integración con el socket del motor.
 - Contraseña de desarrollo por defecto y `.env` opcional.
+
+Sobre la cobertura:
+
+- Se exige el 100 % al compilar y al desplegar, sin opción para saltarlo.
 
 ### Ambigüedades por confirmar
 

@@ -10,6 +10,7 @@ contradice, manda la constitución.
 | 1.2 | 2026-12-13 17:44 | Borrador | Result (ADR 000009) |
 | 1.3 | 2026-12-13 22:07 | Borrador | Fronteras (ADR 000016) |
 | 1.4 | 2026-12-13 23:58 | Borrador | Boy scout (ADR 000019) |
+| 1.5 | 2026-12-14 01:56 | Borrador | Cobertura (ADR 000026) |
 
 ## 1. Alcance y plazo
 
@@ -83,6 +84,9 @@ sola implementación solo se justifica si aísla algo externo (por ejemplo, una 
 - Cambiar un comportamiento existente exige TDD: prueba en rojo, código en verde, refactor.
 - El nombre de la prueba describe el comportamiento del negocio.
 - Nunca se debilita, omite o borra una prueba para que la compilación pase.
+- La cobertura es del 100 % en líneas y ramas, y en la interfaz también en funciones y sentencias. Solo se
+  excluyen las migraciones, el código generado y `main.ts`. Sin ella no se entrega ni se despliega
+  ([ADR 000026](adr/2026.12.14-000026-cobertura-exigida.md)).
 
 ## 8. Errores y fallos externos
 
