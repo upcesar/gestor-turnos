@@ -6,7 +6,7 @@ interfaz en Angular.
 ## Estado
 
 La API gestiona el alta, la consulta, la modificación y la baja de colaboradores y de turnos, sin admitir
-turnos solapados de un mismo colaborador, y la importación de turnos desde Excel. La interfaz Angular solo
+turnos solapados de un mismo colaborador, y la importación y exportación de turnos en Excel. La interfaz Angular solo
 muestra un saludo.
 
 ## Cómo ejecutarlo
@@ -45,7 +45,13 @@ orden:
 | ana@ejemplo.com | 2026-12-15 | 22:00 | 06:00 |
 
 La fecha y las horas pueden ser celdas de fecha u hora de Excel, o texto: `aaaa-MM-dd` o `dd/MM/aaaa` para
-la fecha y `HH:mm` para las horas. El colaborador debe existir.
+la fecha y `HH:mm` para las horas. El colaborador debe existir. Se admiten hasta 10 000 filas y 2 MB.
+
+## Exportación a Excel
+
+`GET /api/turnos/exportacion?desde=2026-12-01&hasta=2026-12-31` descarga un `.xlsx` con las columnas de la
+importación, ordenado por inicio. Las dos fechas son obligatorias e inclusivas. Una exportación de más de
+10 000 filas no se puede volver a importar de una vez: hay que exportar rangos menores.
 
 ## Pruebas
 
@@ -116,8 +122,15 @@ Sobre la importación desde Excel:
 - Las filas se procesan en orden; si dos se solapan, entra la primera.
 - Un email que no es de ningún colaborador hace fallar la fila; no se crean colaboradores.
 - La fecha admite celdas de Excel o texto `aaaa-MM-dd` y `dd/MM/aaaa`.
-- Como máximo 1000 filas y 2 MB.
+- Como máximo 10 000 filas y 2 MB, para que se pueda importar lo que se exporta.
 - Se lee con ClosedXML.
+
+Sobre la exportación a Excel:
+
+- Las fechas `desde` y `hasta` son obligatorias e inclusivas.
+- Entra todo turno que ocupe alguna hora del rango, también el de noche que empieza el día anterior.
+- Las columnas son las de la importación: `Email`, `Fecha`, `HoraInicio` y `HoraFin`.
+- El rango no tiene tamaño máximo.
 
 ### Ambigüedades por confirmar
 
@@ -128,7 +141,7 @@ Sobre la importación desde Excel:
 
 Todavía sin construir:
 
-- Exportación a Excel y los festivos de la API externa.
+- Los festivos de la API externa.
 - Pantallas de la interfaz.
 - Filtros del listado de turnos, zonas horarias, duración máxima y descansos entre turnos.
 - Contenedores para la API y la interfaz.

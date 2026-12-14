@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using ClosedXML.Excel;
 using GestionTurnos.Aplicacion;
+using GestionTurnos.Aplicacion.Interfaces.Repositories;
 using GestionTurnos.Dominio;
 using GestionTurnos.WebApi;
 using Microsoft.AspNetCore.Mvc;

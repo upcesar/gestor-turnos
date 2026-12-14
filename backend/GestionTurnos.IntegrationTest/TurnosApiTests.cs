@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using GestionTurnos.Aplicacion;
+using GestionTurnos.Aplicacion.Interfaces.Repositories;
 using GestionTurnos.Dominio;
 using GestionTurnos.WebApi;
 using Microsoft.AspNetCore.Mvc;
@@ -301,7 +302,7 @@ public class TurnosApiTests(ApiFactory api) : IClassFixture<ApiFactory>
             .SelectMany(ruta => ruta.Value.EnumerateObject().Select(metodo => $"{metodo.Name} {ruta.Name}"))
             .Order();
         Assert.Equal(
-            ["delete /api/turnos/{id}", "get /api/turnos", "get /api/turnos/{id}",
+            ["delete /api/turnos/{id}", "get /api/turnos", "get /api/turnos/{id}", "get /api/turnos/exportacion",
              "post /api/turnos", "post /api/turnos/importacion", "put /api/turnos/{id}"],
             operaciones);
     }

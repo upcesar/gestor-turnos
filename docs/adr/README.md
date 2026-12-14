@@ -25,6 +25,7 @@
 | [2026.12.13-000012 No se borra un colaborador con turnos](2026.12.13-000012-borrado-con-turnos.md) | Aceptado |
 | [2026.12.13-000013 Comportamiento de la importación](2026.12.13-000013-comportamiento-importacion.md) | Aceptado |
 | [2026.12.13-000014 ClosedXML para Excel](2026.12.13-000014-closedxml-para-excel.md) | Aceptado |
+| [2026.12.13-000015 Rango de la exportación](2026.12.13-000015-rango-de-exportacion.md) | Aceptado |
 
 ## Decisiones pendientes
 
@@ -33,5 +34,4 @@ Cada una se toma cuando un plan la necesita.
 | Id | Decisión | Ambigüedades |
 |---|---|---|
 | P3 | Fecha que cuenta como festivo (el modelo de fecha y hora, en el 000010) | A4 |
-| P5 | Exportación a Excel (la importación, en el 000013 y el 000014) | A10 |
 | P6 | API de festivos y sus fallos | A9 |

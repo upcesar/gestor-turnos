@@ -1,6 +1,6 @@
 using GestionTurnos.Dominio;
 
-namespace GestionTurnos.Aplicacion;
+namespace GestionTurnos.Aplicacion.Interfaces.Repositories;
 
 /// <summary>Frontera con el almacenamiento de colaboradores.</summary>
 public interface IColaboradorRepository

@@ -12,6 +12,7 @@ builder.Services.AddInfra();
 builder.Services.AddScoped<ColaboradorService>();
 builder.Services.AddScoped<TurnoService>();
 builder.Services.AddScoped<ImportacionDeTurnos>();
+builder.Services.AddScoped<ExportacionDeTurnos>();
 
 var app = builder.Build();
 

@@ -1,6 +1,7 @@
 using System.Globalization;
 using ClosedXML.Excel;
 using GestionTurnos.Aplicacion;
+using GestionTurnos.Aplicacion.Interfaces.Files;
 using GestionTurnos.Dominio;
 
 namespace GestionTurnos.Infra;
@@ -8,7 +9,6 @@ namespace GestionTurnos.Infra;
 /// <summary>Lee los turnos de la primera hoja de un .xlsx (ADR 000014).</summary>
 public class ExcelTurnoReader(ILogger<ExcelTurnoReader> logger) : ITurnoReader
 {
-    private static readonly string[] Columnas = ["Email", "Fecha", "HoraInicio", "HoraFin"];
     private static readonly string[] FormatosDeFecha = ["yyyy-MM-dd", "dd/MM/yyyy"];
 
     public Result<List<FilaDeImportacion>> Leer(Stream archivo)
@@ -32,11 +32,11 @@ public class ExcelTurnoReader(ILogger<ExcelTurnoReader> logger) : ITurnoReader
             .GroupBy(c => Valor(c).ToString().Trim(), StringComparer.OrdinalIgnoreCase)
             .ToDictionary(g => g.Key, g => g.First().Address.ColumnNumber, StringComparer.OrdinalIgnoreCase);
 
-        var ausentes = Columnas.Where(columna => !encabezados.ContainsKey(columna)).ToList();
+        var ausentes = TurnoColumns.All.Where(columna => !encabezados.ContainsKey(columna)).ToList();
         if (ausentes.Count > 0)
             return Invalido($"Faltan columnas en el archivo: {string.Join(", ", ausentes)}.");
 
-        var posiciones = Columnas.Select(columna => encabezados[columna]).ToArray();
+        var posiciones = TurnoColumns.All.Select(columna => encabezados[columna]).ToArray();
         return hoja.RowsUsed()
             .Where(fila => fila.RowNumber() > 1)
             .Select(fila => (fila.RowNumber(), Celdas: posiciones.Select(p => Valor(fila.Cell(p))).ToArray()))

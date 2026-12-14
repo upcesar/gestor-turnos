@@ -7,8 +7,11 @@ namespace GestionTurnos.WebApi;
 [ApiController]
 [Route("api/turnos")]
 [Produces("application/json")]
-public class TurnosController(TurnoService turnos, ImportacionDeTurnos importacion) : ControllerBase
+public class TurnosController(
+    TurnoService turnos, ImportacionDeTurnos importacion, ExportacionDeTurnos exportacion) : ControllerBase
 {
+    private const string TipoExcel = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+
     [HttpGet]
     public async Task<IEnumerable<TurnoResponse>> Listar(CancellationToken ct) =>
         (await turnos.ListarAsync(ct)).Select(TurnoResponse.Desde);
@@ -34,6 +37,18 @@ public class TurnosController(TurnoService turnos, ImportacionDeTurnos importaci
         return alta.IsSuccess
             ? CreatedAtAction(nameof(Consultar), new { id = alta.Value.Id }, TurnoResponse.Desde(alta.Value))
             : this.Problema(alta.Error!);
+    }
+
+    [HttpGet("exportacion")]
+    [ProducesResponseType<FileContentResult>(StatusCodes.Status200OK, TipoExcel)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> Exportar(DateOnly? desde, DateOnly? hasta, CancellationToken ct)
+    {
+        var archivo = await exportacion.ExportarAsync(desde, hasta, ct);
+
+        return archivo.IsSuccess
+            ? File(archivo.Value, TipoExcel, FormattableString.Invariant($"turnos_{desde:yyyy-MM-dd}_{hasta:yyyy-MM-dd}.xlsx"))
+            : this.Problema(archivo.Error!);
     }
 
     [HttpPost("importacion")]

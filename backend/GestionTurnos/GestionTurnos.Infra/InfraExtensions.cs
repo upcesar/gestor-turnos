@@ -1,4 +1,6 @@
 using GestionTurnos.Aplicacion;
+using GestionTurnos.Aplicacion.Interfaces.Files;
+using GestionTurnos.Aplicacion.Interfaces.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 namespace GestionTurnos.Infra;
@@ -15,7 +17,8 @@ public static class InfraExtensions
             })
             .AddScoped<IColaboradorRepository, ColaboradorRepository>()
             .AddScoped<ITurnoRepository, TurnoRepository>()
-            .AddScoped<ITurnoReader, ExcelTurnoReader>();
+            .AddScoped<ITurnoReader, ExcelTurnoReader>()
+            .AddScoped<ITurnoWriter, ExcelTurnoWriter>();
 
     public static async Task AplicarMigracionesAsync(this IServiceProvider services)
     {
