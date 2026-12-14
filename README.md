@@ -367,5 +367,19 @@ están en [.claude/skills](.claude/skills/) y se describen en [CLAUDE.md](CLAUDE
 
 ## Uso de IA
 
-Se usa Claude Code (con las skills de superpowers y las del proyecto) para redactar especificaciones,
-planes, ADR, skills y código, y para revisarlos. Este apartado se actualizará al entregar.
+El proyecto se ha desarrollado con ayuda de IA. La herramienta es Claude Code en VS Code, con Claude
+Sonnet 5.5 como modelo principal y subagentes con Claude Haiku 5.5 y Opus 5.5.
+
+| Herramienta | Para qué |
+|---|---|
+| Claude Code | Redactar la constitución, el glosario, las especificaciones, los planes, los ADR y este README; escribir el código, las pruebas, los contenedores y los scripts; revisar los planes; compilar, probar, y preparar commits y pull requests |
+| Skills de [superpowers](https://github.com/obra/superpowers) | Diseño y plan iniciales del flujo de trabajo, y apoyo para crear skills |
+| [Skills del proyecto](.claude/skills/) | El flujo de cada iteración: planificar, revisar, implementar y entregar |
+| Claude in Chrome | Probar la interfaz en el navegador |
+
+La IA hace la mayor parte de la redacción y de la programación. La dirección es humana: qué se pide en cada
+iteración, las respuestas a las preguntas abiertas, los cambios exigidos al revisar los planes, cuándo se
+implementa y se fusiona, y las pruebas a mano de la aplicación.
+
+Los commits no llevan líneas de coautoría de IA, por una regla de la
+[constitución](docs/constitucion.md). La declaración de uso de IA es este apartado.
