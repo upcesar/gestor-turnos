@@ -1,0 +1,32 @@
+<table>
+  <thead>
+    <tr>
+      <th>Colaborador</th>
+      <th>Fecha</th>
+      <th>Inicio</th>
+      <th>Fin</th>
+      <th>Festivo</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (fila of filas(); track fila.turno.id) {
+      <tr>
+        <td>{{ fila.colaborador }}</td>
+        <td>{{ fila.turno.fecha | date: 'dd/MM/yyyy' }}</td>
+        <td>{{ fila.turno.horaInicio }}</td>
+        <td>
+          {{ fila.turno.horaFin }}
+          @if (fila.terminaAlDiaSiguiente) {
+            (día siguiente)
+          }
+        </td>
+        <td>{{ fila.festivo }}</td>
+        <td>
+          <button type="button" (click)="editar.emit(fila.turno)">Editar</button>
+          <button type="button" (click)="borrar.emit(fila.turno)">Borrar</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
