@@ -11,6 +11,12 @@ contradice, manda la constitución.
 | 1.3 | 2026-12-13 22:07 | Borrador | Fronteras (ADR 000016) |
 | 1.4 | 2026-12-13 23:58 | Borrador | Boy scout (ADR 000019) |
 | 1.5 | 2026-12-14 01:56 | Borrador | Cobertura (ADR 000026) |
+| 1.6 | 2026-12-14 05:04 | Aprobado | Aprobación (ADR 000030) |
+| 1.7 | 2026-12-14 05:12 | Requiere cambios | Exclusiones, nombres y enmiendas |
+| 1.8 | 2026-12-14 05:13 | Borrador | Notas aplicadas (ADR 000032) |
+| 1.9 | 2026-12-14 05:13 | Requiere cambios | Excepciones silenciadas |
+| 2.0 | 2026-12-14 05:14 | Borrador | Nota aplicada (ADR 000033) |
+| 2.1 | 2026-12-14 05:14 | Aprobado | Aprobación (ADR 000034) |
 
 ## 1. Alcance y plazo
 
@@ -21,7 +27,7 @@ contradice, manda la constitución.
 
 Ante un conflicto gana el de número menor.
 
-1. **YAGNI:** no se construye nada que ningún requisito actual pida.
+1. **YAGNI:** no se construye nada que ningún requisito actual, ni petición aprobada en un plan, pida.
 2. **KISS:** entre dos soluciones que cumplen, la más simple de leer y de cambiar en directo.
 3. **SOLID:** guía el diseño orientado a objetos de lo que sí se construye. No justifica interfaces ni
    capas «por si acaso».
@@ -58,7 +64,8 @@ sola implementación solo se justifica si aísla algo externo (por ejemplo, una 
 - El código expresa el término y la intención: la regla vive en el objeto al que pertenece
   (`turno.SeSolapaCon(otroTurno)`), no en comparaciones sueltas dentro de un servicio.
 - Términos del negocio en español, sin tildes ni eñes; palabras técnicas en inglés
-  (`TurnoRepository`, `ColaboradorController`).
+  (`TurnoRepository`, `ColaboradorController`), salvo los nombres `…Contratos` y `ErrorHttp` de `WebApi`
+  ([ADR 000031](adr/2026.12.14-000031-nombres-en-webapi.md)).
 - Un término nuevo se añade al glosario antes de usarlo.
 
 ## 5. Backend (.NET 9)
@@ -84,15 +91,17 @@ sola implementación solo se justifica si aísla algo externo (por ejemplo, una 
 - Cambiar un comportamiento existente exige TDD: prueba en rojo, código en verde, refactor.
 - El nombre de la prueba describe el comportamiento del negocio.
 - Nunca se debilita, omite o borra una prueba para que la compilación pase.
-- La cobertura es del 100 % en líneas y ramas, y en la interfaz también en funciones y sentencias. Solo se
-  excluyen las migraciones, el código generado y `main.ts`. Sin ella no se entrega ni se despliega
+- La cobertura es del 100 % en líneas y ramas, y en la interfaz también en funciones y sentencias. Se
+  excluyen las migraciones, el código generado y `main.ts`; además, cada tipo de pruebas de la API deja fuera
+  lo que cubre el otro, de modo que al menos uno mide cada archivo. Sin ella no se entrega ni se despliega
   ([ADR 000026](adr/2026.12.14-000026-cobertura-exigida.md)).
 
 ## 8. Errores y fallos externos
 
 - Toda llamada externa tiene tiempo límite y un comportamiento definido cuando falla. El fallo de la
   API de festivos no puede impedir listar o guardar turnos.
-- Ninguna excepción se silencia sin registrarla.
+- Ninguna excepción se silencia: se registra o acaba en un error que la persona ve
+  ([ADR 000033](adr/2026.12.14-000033-excepciones-que-se-silencian.md)).
 - Una regla de negocio incumplida se devuelve como `Result`; las excepciones son para fallos inesperados.
 
 ## 9. Decisiones
@@ -109,4 +118,5 @@ no está claro cuál seguir, se pregunta antes de decidir.
 
 ## 11. Enmiendas
 
-Cambiar este documento exige un ADR que explique el motivo y una fila nueva en la tabla de versiones.
+Enmendar sus reglas exige un ADR que explique el motivo y una fila nueva en la tabla de versiones. Las marcas
+de una revisión y sus filas no las enmiendan.

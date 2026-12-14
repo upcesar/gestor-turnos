@@ -1,6 +1,6 @@
 ---
 name: revisar-plan
-description: Usar cuando se pida revisar, examinar o aprobar un plan de docs/plans/.
+description: Usar cuando se pida revisar, examinar o aprobar un plan de docs/plans/ o la constitución (docs/constitucion.md).
 ---
 
 # Revisar plan
@@ -14,6 +14,33 @@ los ADR. Sin un plan existente, pide `/iniciar-interaccion`.
 
 Si la persona añade un cambio a la petición, es un requisito más: márcalo en el plan como nota de
 revisión, aunque el plan estuviera aprobado.
+
+## Estado de la constitución
+
+En cada revisión, mira la última fila de la tabla de versiones de `docs/constitucion.md`. Si no está en
+«Aprobado», dilo y pregunta a la persona si la aprueba tal como está. Si tiene notas sin aplicar, no la
+ofrezcas para aprobar: indica `/ajustar-plan docs/constitucion.md`.
+
+- **Sí:** crea el ADR de la aprobación, añádelo al índice y añade a la constitución una fila (versión
+  +0.1, fecha y hora reales, «Aprobado»), sin cambiar ningún artículo ni las filas anteriores.
+- **No, o sin respuesta:** no la toques y recuérdalo en el informe.
+
+La aprobación la decide la persona: nunca la des por hecha. No cambia el estado del plan, cuya revisión
+continúa en los dos casos.
+
+## Revisar la constitución por su ruta
+
+Con `/revisar-plan docs/constitucion.md`, lo revisado es la constitución y no un plan.
+
+- **Contra qué:** `docs/requirements.md`, `docs/glosario.md`, los ADR aceptados y `CLAUDE.md`.
+- **Hallazgos:** una regla que contradice un requisito o un ADR, que el proyecto no cumple o que no se
+  puede verificar.
+- **Marcas:** las de «Cómo marcar». Un cambio pedido por la persona es una nota de revisión. Las marcas y la
+  fila de una revisión no cambian ninguna regla ni exigen ADR: hasta aplicarlas, rige el texto actual,
+  también el tachado.
+- **Estado:** con notas, «Requiere cambios»; sin notas, o solo con sugerencias, pregunta antes de
+  aprobar. Con el sí, crea el ADR y añade la fila; con el no, no añadas nada. No se genera PDF.
+- **Aplicar las notas:** con `/ajustar-plan docs/constitucion.md`.
 
 ## Qué es un hallazgo
 

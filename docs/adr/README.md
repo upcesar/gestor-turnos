@@ -40,6 +40,11 @@
 | [2026.12.14-000027 Un script de cobertura por sistema](2026.12.14-000027-cobertura-en-powershell.md) | Aceptado |
 | [2026.12.14-000028 Carpetas de Infra según con qué se comunican](2026.12.14-000028-organizacion-de-infra.md) | Aceptado |
 | [2026.12.14-000029 Carpetas del dominio según el tipo de objeto](2026.12.14-000029-carpetas-del-dominio.md) | Aceptado |
+| [2026.12.14-000030 Aprobar la constitución](2026.12.14-000030-aprobar-la-constitucion.md) | Aceptado |
+| [2026.12.14-000031 Nombres en español en WebApi](2026.12.14-000031-nombres-en-webapi.md) | Aceptado |
+| [2026.12.14-000032 Ajustes de la constitución](2026.12.14-000032-ajustes-de-la-constitucion.md) | Aceptado |
+| [2026.12.14-000033 Excepciones que se silencian](2026.12.14-000033-excepciones-que-se-silencian.md) | Aceptado |
+| [2026.12.14-000034 Aprobar los ajustes de la constitución](2026.12.14-000034-aprobar-los-ajustes.md) | Aceptado |
 
 ## Decisiones pendientes
 
