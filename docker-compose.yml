@@ -1,4 +1,5 @@
-# PostgreSQL de desarrollo (ADR 000005). La contraseña por defecto es local y no vale fuera del equipo.
+# La aplicación completa: docker-compose up (ADR 000021 a 000025).
+# Las credenciales por defecto son solo de desarrollo y no valen fuera del equipo.
 services:
   db:
     image: postgres:17-alpine
@@ -15,6 +16,91 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  # Crea en certs/ un certificado autofirmado si no existe. La carpeta no se versiona.
+  certs:
+    image: alpine/openssl
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        if [ ! -f /certs/localhost.crt ] || [ ! -f /certs/localhost.key ]; then
+          openssl req -x509 -newkey rsa:2048 -nodes -days 825 \
+            -keyout /certs/localhost.key -out /certs/localhost.crt -subj /CN=localhost \
+            -addext "subjectAltName=DNS:localhost,DNS:api,IP:127.0.0.1" \
+            -addext "basicConstraints=critical,CA:FALSE" \
+            -addext "extendedKeyUsage=serverAuth"
+        fi
+        # La API no se ejecuta como administrador y tiene que leer la clave
+        chmod 644 /certs/localhost.crt /certs/localhost.key
+    volumes:
+      - ./certs:/certs
+
+  api:
+    build: ./backend
+    environment:
+      ASPNETCORE_HTTP_PORTS: "5000"
+      ASPNETCORE_HTTPS_PORTS: "5001"
+      Kestrel__Certificates__Default__Path: /certs/localhost.crt
+      Kestrel__Certificates__Default__KeyPath: /certs/localhost.key
+      ConnectionStrings__GestionTurnos: Host=db;Port=5432;Database=gestion_turnos;Username=gestor;Password=${POSTGRES_PASSWORD:-gestor_dev}
+    ports:
+      - "127.0.0.1:5000:5000"
+      - "127.0.0.1:5001:5001"
+    volumes:
+      - ./certs:/certs:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      certs:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--insecure", "https://localhost:5001/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: ./frontend
+    environment:
+      API_URL: ${API_URL:-https://api:5001}
+      NGINX_ENTRYPOINT_LOCAL_RESOLVERS: "true"
+    ports:
+      - "127.0.0.1:4200:4200"
+    volumes:
+      - ./certs:/certs:ro
+    depends_on:
+      api:
+        condition: service_healthy
+      certs:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--spider", "--no-check-certificate", "https://127.0.0.1:4200/"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Las pruebas solo se ejecutan cuando se piden: docker-compose run --build --rm <servicio>
+  backend-tests:
+    profiles: ["test"]
+    build:
+      context: ./backend
+      target: test
+    environment:
+      DOCKER_HOST: unix:///var/run/docker.sock
+      TESTCONTAINERS_HOST_OVERRIDE: host.docker.internal
+      TESTCONTAINERS_RYUK_DISABLED: "true"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # Da control total del motor: solo lo recibe este contenedor (ADR 000024)
+      - ${CONTAINER_SOCKET:-/var/run/docker.sock}:/var/run/docker.sock
+
+  frontend-tests:
+    profiles: ["test"]
+    build:
+      context: ./frontend
+      target: test
 
 volumes:
   datos:

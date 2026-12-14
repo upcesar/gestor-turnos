@@ -19,6 +19,9 @@ appsettings.*.local.json
 *.user
 .vs/
 
+# Certificado local: contiene la clave privada
+certs/
+
 # Python
 __pycache__/
 

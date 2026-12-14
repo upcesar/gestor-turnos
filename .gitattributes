@@ -1,0 +1,2 @@
+# Un script de shell con CRLF falla en Linux y en WSL
+*.sh text eol=lf
