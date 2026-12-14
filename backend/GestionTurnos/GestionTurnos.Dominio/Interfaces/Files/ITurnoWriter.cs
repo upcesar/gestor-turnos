@@ -1,4 +1,4 @@
-namespace GestionTurnos.Aplicacion.Interfaces.Files;
+namespace GestionTurnos.Dominio.Interfaces.Files;
 
 /// <summary>Fila de la exportación, con las mismas columnas que admite la importación.</summary>
 public record FilaDeExportacion(string Email, DateOnly Fecha, TimeOnly HoraInicio, TimeOnly HoraFin);

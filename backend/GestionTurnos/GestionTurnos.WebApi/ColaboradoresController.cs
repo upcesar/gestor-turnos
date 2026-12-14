@@ -1,4 +1,5 @@
 using GestionTurnos.Aplicacion;
+using GestionTurnos.Dominio;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GestionTurnos.WebApi;

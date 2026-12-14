@@ -1,7 +1,6 @@
 using ClosedXML.Excel;
-using GestionTurnos.Aplicacion;
-using GestionTurnos.Aplicacion.Interfaces.Files;
 using GestionTurnos.Dominio;
+using GestionTurnos.Dominio.Interfaces.Files;
 using GestionTurnos.Infra;
 using Microsoft.Extensions.Logging;
 

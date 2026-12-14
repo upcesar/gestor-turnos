@@ -1,6 +1,4 @@
-using GestionTurnos.Dominio;
-
-namespace GestionTurnos.Aplicacion;
+namespace GestionTurnos.Dominio;
 
 /// <summary>Reglas de colaboradores que dependen de lo almacenado.</summary>
 public static class ColaboradorErrors

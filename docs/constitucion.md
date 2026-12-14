@@ -8,6 +8,7 @@ contradice, manda la constitución.
 | 1.0 | 2026-12-12 15:10 | Borrador | Constitución inicial |
 | 1.1 | 2026-12-12 15:50 | Borrador | Separación de conceptos |
 | 1.2 | 2026-12-13 17:44 | Borrador | Result (ADR 000009) |
+| 1.3 | 2026-12-13 22:07 | Borrador | Fronteras (ADR 000016) |
 
 ## 1. Alcance y plazo
 
@@ -30,12 +31,14 @@ sola implementación solo se justifica si aísla algo externo (por ejemplo, una 
 
 ### 3.1 Separación de conceptos
 
-- Cada capa tiene un motivo para cambiar: `Dominio`, las reglas del negocio; `Aplicacion`, la
-  orquestación y la definición de fronteras; `Infra`, la base de datos, los archivos y las API
-  externas; `WebApi`, HTTP.
-- Las dependencias apuntan hacia el dominio. `Dominio` no depende de frameworks ni de otra capa.
+- Cada capa tiene un motivo para cambiar: `Dominio`, las reglas del negocio y la definición de sus
+  fronteras; `Aplicacion`, la orquestación; `Infra`, la base de datos, los archivos y las API externas;
+  `WebApi`, la presentación por HTTP.
+- `Dominio` no depende de nada. `Infra` implementa las fronteras del dominio y solo depende de él.
+  `Aplicacion` solo depende de `Dominio`.
+- `WebApi` depende de `Aplicacion`, puede leer los tipos del dominio que esta devuelve y nunca usa `Infra`.
+- Solo la raíz de composición (`Program`, fuera de las capas) conoce `Infra`.
 - El dominio es rico: las reglas y las invariantes viven en sus objetos, no en los servicios.
-- `Infra` implementa las fronteras que define `Aplicacion`. Solo la raíz de composición la conoce.
 - Las capas son carpetas de un mismo proyecto; una prueba de arquitectura vigila las dependencias.
 - En el frontend, los componentes presentan, los servicios acceden a datos y los modelos expresan el
   dominio.

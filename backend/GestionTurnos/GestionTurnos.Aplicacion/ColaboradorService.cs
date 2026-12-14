@@ -1,5 +1,5 @@
-using GestionTurnos.Aplicacion.Interfaces.Repositories;
 using GestionTurnos.Dominio;
+using GestionTurnos.Dominio.Interfaces.Repositories;
 
 namespace GestionTurnos.Aplicacion;
 
