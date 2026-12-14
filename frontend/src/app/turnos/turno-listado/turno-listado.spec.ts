@@ -219,6 +219,50 @@ describe('Listado de turnos', () => {
     expect(pantalla.textContent).toContain('No hay turnos.');
   });
 
+  it('si no se puede borrar muestra el motivo y conserva el turno', async () => {
+    // Arrange
+    await responder([ANA], [turno('7', false)]);
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    await pulsar('Borrar');
+
+    // Act
+    api
+      .expectOne({ method: 'DELETE', url: '/api/turnos/7' })
+      .flush({ detail: 'No existe el turno.' }, { status: 404, statusText: 'Not Found' });
+    await fixture.whenStable();
+
+    // Assert
+    expect(pantalla.textContent).toContain('No existe el turno.');
+    expect(celdas()).toHaveLength(1);
+  });
+
+  it('al borrar el turno que se está editando vuelve al alta', async () => {
+    // Arrange
+    await responder([ANA], [turno('7', false)]);
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    await pulsar('Editar');
+
+    // Act
+    await pulsar('Borrar');
+    api.expectOne({ method: 'DELETE', url: '/api/turnos/7' }).flush(null);
+    api.expectOne('/api/turnos').flush([]);
+    await fixture.whenStable();
+
+    // Assert
+    expect(pantalla.textContent).toContain('Nuevo turno');
+  });
+
+  it('muestra «—» si el colaborador de un turno no está en la lista', async () => {
+    // Arrange
+    const turnos = [turno('1', null)];
+
+    // Act
+    await responder([], turnos);
+
+    // Assert
+    expect(celdas()[0][0]).toBe('—');
+  });
+
   it('recarga el listado tras importar turnos', async () => {
     // Arrange
     await responder([ANA], []);

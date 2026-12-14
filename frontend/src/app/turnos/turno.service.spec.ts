@@ -108,6 +108,32 @@ describe('TurnoService', () => {
     expect(await rechazo).toBe(ERROR_GENERICO);
   });
 
+  it('devuelve tal cual un error de la exportación que no llega como archivo', async () => {
+    // Arrange
+    const rechazo = firstValueFrom(servicio.exportar('', '')).catch((error: unknown) => error);
+
+    // Act
+    api
+      .expectOne('/api/turnos/exportacion')
+      .flush(null, { status: 502, statusText: 'Bad Gateway' });
+
+    // Assert
+    const error = (await rechazo) as HttpErrorResponse;
+    expect(error.status).toBe(502);
+    expect(mensajeDeError(error)).toBe(ERROR_GENERICO);
+  });
+
+  it('usa el mensaje genérico ante un fallo que no es de HTTP', () => {
+    // Arrange
+    const error = new Error('fallo interno');
+
+    // Act
+    const mensaje = mensajeDeError(error);
+
+    // Assert
+    expect(mensaje).toBe(ERROR_GENERICO);
+  });
+
   it('muestra el motivo del ProblemDetails', () => {
     // Arrange
     const error = new HttpErrorResponse({ status: 409, error: { detail: 'El turno se solapa.' } });

@@ -9,7 +9,8 @@ RUN dotnet restore GestionTurnos.slnx
 COPY . .
 
 FROM restore AS test
-ENTRYPOINT ["dotnet", "test", "GestionTurnos.slnx"]
+# Ejecuta las pruebas y exige la cobertura (ADR 000026)
+ENTRYPOINT ["bash", "coverage.sh"]
 
 FROM restore AS publish
 RUN dotnet publish GestionTurnos -c Release -o /app --no-restore
