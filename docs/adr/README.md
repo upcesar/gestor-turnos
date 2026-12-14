@@ -31,6 +31,11 @@
 | [2026.12.13-000018 API de festivos](2026.12.13-000018-api-de-festivos.md) | Aceptado |
 | [2026.12.13-000019 Regla del boy scout](2026.12.13-000019-regla-boy-scout.md) | Aceptado |
 | [2026.12.13-000020 Pantalla de turnos](2026.12.13-000020-pantalla-de-turnos.md) | Aceptado |
+| [2026.12.14-000021 HTTPS con certificados autofirmados](2026.12.14-000021-https-certificados-autofirmados.md) | Aceptado |
+| [2026.12.14-000022 nginx reenvía la API](2026.12.14-000022-nginx-reenvia-api.md) | Aceptado |
+| [2026.12.14-000023 Script de despliegue local](2026.12.14-000023-script-de-despliegue.md) | Aceptado |
+| [2026.12.14-000024 Pruebas independientes en contenedores](2026.12.14-000024-pruebas-independientes-contenedores.md) | Aceptado |
+| [2026.12.14-000025 Credenciales de desarrollo](2026.12.14-000025-credenciales-de-desarrollo.md) | Aceptado |
 
 ## Decisiones pendientes
 

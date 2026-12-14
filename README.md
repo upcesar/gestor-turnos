@@ -7,31 +7,132 @@ interfaz en Angular.
 
 La API gestiona el alta, la consulta, la modificación y la baja de colaboradores y de turnos, sin admitir
 turnos solapados de un mismo colaborador, la importación y exportación de turnos en Excel y la señal de
-festivo en el listado. La interfaz Angular permite administrar los turnos.
+festivo en el listado. La interfaz Angular permite administrar los turnos. Todo se levanta por HTTPS con un
+único comando.
 
 ## Cómo ejecutarlo
 
-Hace falta el SDK de .NET 9, Node (probado con 26.12.1) y un motor de contenedores con Compose. Los
-comandos se ejecutan desde la raíz del repositorio.
+Solo hace falta un motor de contenedores con Compose. Desde la raíz del repositorio:
 
 ```bash
-docker-compose up -d                          # PostgreSQL en 127.0.0.1:5432
-dotnet run --project backend/GestionTurnos    # API: http://localhost:5208/swagger
-cd frontend && npm ci && npm start            # interfaz: http://localhost:4200
+docker-compose up
 ```
 
-La API aplica las migraciones al arrancar. `docker-compose` solo levanta la base de datos; la API y la
-interfaz se ejecutan fuera de contenedores.
+| Qué | Dirección |
+|---|---|
+| Interfaz | `https://localhost:4200` |
+| API y Swagger | `https://localhost:5001/swagger` |
+| API sin cifrar, solo redirige a HTTPS | `http://localhost:5000` |
+| PostgreSQL | `127.0.0.1:5432` |
 
-La contraseña por defecto (`gestor_dev`) es solo para desarrollo local. Para cambiarla, copia
-`.env.example` a `.env`, edita `POSTGRES_PASSWORD` y define la variable `ConnectionStrings__GestionTurnos`
-para la API. PostgreSQL fija la contraseña al crear el volumen.
+La API aplica las migraciones al arrancar. La primera vez se construyen las imágenes; después de cambiar
+código hay que desplegar de nuevo.
 
 Con Podman en WSL2 (lo usado en el desarrollo), dentro de la distribución:
 
 ```bash
 systemctl --user start podman.socket
-podman compose up -d
+podman compose up
+```
+
+`podman compose` delega en `docker compose`. No se ha probado con Docker ni con `podman-compose`.
+
+### Certificado
+
+El servicio `certs` crea en `certs/` un certificado autofirmado para `localhost` si no existe. La carpeta no
+se versiona porque contiene la clave privada. El navegador avisa hasta que se confía en él. Para confiar en
+él y para quitarlo después:
+
+```powershell
+# Windows
+Import-Certificate -FilePath certs\localhost.crt -CertStoreLocation Cert:\CurrentUser\Root
+Remove-Item "Cert:\CurrentUser\Root\$((Get-PfxCertificate certs\localhost.crt).Thumbprint)"
+```
+
+```bash
+# macOS
+security add-trusted-cert -r trustRoot -k ~/Library/Keychains/login.keychain-db certs/localhost.crt
+security remove-trusted-cert certs/localhost.crt
+
+# Debian y Ubuntu
+sudo cp certs/localhost.crt /usr/local/share/ca-certificates/gestor-turnos.crt && sudo update-ca-certificates
+sudo rm /usr/local/share/ca-certificates/gestor-turnos.crt && sudo update-ca-certificates --fresh
+```
+
+Estos comandos no se han probado. Firefox, y algunos navegadores en Linux, usan su propio almacén. El
+certificado caduca a los 825 días: borra `certs/` y vuelve a levantar.
+
+### Credenciales
+
+La contraseña de PostgreSQL por defecto es `gestor_dev` y es solo para desarrollo. Para usar otra, copia
+`.env.example` a `.env` y cambia `POSTGRES_PASSWORD`; Compose la aplica a la base de datos y a la API. Git
+ignora `.env`. Tiene tres límites:
+
+- `dotnet run` no lee `.env`: define además `ConnectionStrings__GestionTurnos`.
+- PostgreSQL fija la contraseña al crear el volumen. Si la cambias después, la API no conecta. Cámbiala
+  también en la base de datos o borra el volumen, que elimina los datos:
+
+  ```bash
+  docker-compose exec db psql -U gestor -d gestion_turnos -c "ALTER USER gestor PASSWORD 'la-nueva'"
+  docker-compose down --volumes
+  ```
+
+- No uses `;`: rompe la cadena de conexión.
+
+## Desplegar una versión nueva
+
+```powershell
+pwsh scripts/deploy.ps1        # Windows
+```
+
+```bash
+./scripts/deploy.sh            # Linux y macOS
+```
+
+Reconstruyen las imágenes, levantan los contenedores y terminan con error si alguno no queda sano.
+`deploy.ps1` usa Docker o Podman de Windows y, si no hay ninguno, Podman en WSL; con `-Distro` se elige la
+distribución. `deploy.sh` se ha probado en WSL, no en macOS.
+
+## Probar cada aplicación por separado
+
+### En su contenedor
+
+```bash
+docker-compose up api                      # API, base de datos y certificado
+docker-compose up certs                    # una vez, si no existe el certificado
+docker-compose up --no-deps web            # solo la interfaz; sin API muestra el error de carga
+```
+
+La interfaz llama a la API de `API_URL`, por defecto `https://api:5001`. Para apuntarla a otra que ya esté en
+marcha, define la variable con su IP o con un nombre que resuelva la red de contenedores; `localhost` se
+refiere al propio contenedor.
+
+### Fuera de contenedores
+
+Hacen falta el SDK de .NET 9 y Node (probado con 26.12.1).
+
+```bash
+docker-compose up -d db certs                 # base de datos y certificado
+dotnet run --project backend/GestionTurnos    # API: https://localhost:5001/swagger
+cd frontend && npm ci && npm start            # interfaz: https://localhost:4200
+```
+
+`npm start` redirige `/api` a `https://localhost:5001` (`proxy.conf.json`). Usan los mismos puertos que los
+contenedores `api` y `web`, así que no pueden estar en marcha a la vez.
+
+### Pruebas automatizadas en contenedores
+
+```bash
+docker-compose run --build --rm frontend-tests
+docker-compose run --build --rm backend-tests
+```
+
+Las de integración crean su PostgreSQL con Testcontainers, así que `backend-tests` recibe el socket del motor.
+Ese contenedor puede controlar todos los contenedores del equipo mientras se ejecuta. Con Podman sin
+privilegios hay que indicar su socket:
+
+```bash
+CONTAINER_SOCKET=$XDG_RUNTIME_DIR/podman/podman.sock podman compose run --build --rm backend-tests
 ```
 
 ## Importación desde Excel
@@ -55,10 +156,8 @@ importación, ordenado por inicio. Las dos fechas son obligatorias e inclusivas.
 
 ## Interfaz
 
-Con la API en marcha, `npm start` (desde `frontend/`) abre la interfaz en `http://localhost:4200` y redirige
-`/api` a `http://localhost:5208` (`proxy.conf.json`). Es una sola pantalla: alta y edición de turnos,
-listado con la señal de festivo («Festivo», «No» o «Sin datos»), borrado con confirmación, importación y
-exportación.
+La interfaz, en `https://localhost:4200`, es una sola pantalla: alta y edición de turnos, listado con la señal
+de festivo («Festivo», «No» o «Sin datos»), borrado con confirmación, importación y exportación.
 
 Los colaboradores se crean en Swagger (`POST /api/colaboradores`). Sin ninguno, el formulario muestra
 «No existen colaboradores».
@@ -82,6 +181,8 @@ impide arrancar.
 (503) si PostgreSQL no responde.
 
 ## Pruebas
+
+Con el SDK y Node instalados. Sin ellos, ver las pruebas en contenedores.
 
 ```bash
 cd backend && dotnet test GestionTurnos.slnx      # unitarias, de arquitectura y de integración
@@ -116,6 +217,7 @@ dotnet test backend/GestionTurnos.slnx
 | `backend/GestionTurnos.UnitTest` | Reglas de dominio y dependencias entre capas |
 | `backend/GestionTurnos.IntegrationTest` | API y base de datos de extremo a extremo |
 | `frontend` | Interfaz Angular |
+| `scripts` | Despliegue y generación de PDF |
 
 El contrato de la API se publica en Swagger UI (`/swagger`). El diseño está en la
 [especificación de separación de conceptos](docs/specs/2026.12.12-000002-separacion-conceptos.md) y en el
@@ -181,6 +283,14 @@ Sobre la interfaz:
   expresan el dominio.
 - El listado no se filtra: el rango de fechas solo sirve para exportar.
 
+Sobre los contenedores:
+
+- HTTPS con un certificado autofirmado que genera Compose; `http://localhost:5000` solo redirige.
+- nginx sirve la interfaz y reenvía `/api` a la API, sin CORS. La interfaz arranca cuando la API está sana.
+- El despliegue es local, con un script de PowerShell y otro de Bash.
+- Las pruebas también se ejecutan en contenedores; las de integración con el socket del motor.
+- Contraseña de desarrollo por defecto y `.env` opcional.
+
 ### Ambigüedades por confirmar
 
 - ¿Hace falta un endpoint para borrar de una vez los turnos de un colaborador? Hoy habría que borrarlos uno
@@ -192,7 +302,7 @@ Todavía sin construir:
 
 - Pantallas de colaboradores, y filtros o paginación en la interfaz.
 - Filtros del listado de turnos, zonas horarias, duración máxima y descansos entre turnos.
-- Contenedores para la API y la interfaz.
+- Despliegue en un servidor, certificados de una autoridad, registro de imágenes e integración continua.
 - Paginación y autenticación.
 
 ## Cómo se trabaja
