@@ -20,7 +20,7 @@ docker-compose up
 
 | Qué | Dirección |
 |---|---|
-| Interfaz | `https://localhost:4200` |
+| Interfaz (`http://localhost:4200` redirige a HTTPS) | `https://localhost:4200` |
 | API y Swagger | `https://localhost:5001/swagger` |
 | API sin cifrar, solo redirige a HTTPS | `http://localhost:5000` |
 | PostgreSQL | `127.0.0.1:5432` |
@@ -291,7 +291,8 @@ Sobre la interfaz:
 
 Sobre los contenedores:
 
-- HTTPS con un certificado autofirmado que genera Compose; `http://localhost:5000` solo redirige.
+- HTTPS con un certificado autofirmado que genera Compose; `http://localhost:5000` y
+  `http://localhost:4200` redirigen a HTTPS.
 - nginx sirve la interfaz y reenvía `/api` a la API, sin CORS. La interfaz arranca cuando la API está sana.
 - El despliegue es local, con un script de PowerShell y otro de Bash.
 - Las pruebas también se ejecutan en contenedores; las de integración con el socket del motor.
