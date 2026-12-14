@@ -202,12 +202,20 @@ pwsh backend/coverage.ps1 -tipoPruebas UnitTest  # solo unitarias y de arquitect
 pwsh backend/coverage.ps1 -tipoPruebas IntegrationTest
 ```
 
-Con un solo tipo se informa su cobertura sin exigir el 100 %: para compilar y entregar cuentan los dos.
-
 ```bash
 # Linux y macOS
 bash backend/coverage.sh
+bash backend/coverage.sh UnitTest                # los mismos tipos que coverage.ps1
+bash backend/coverage.sh IntegrationTest
 ```
+
+Cada tipo por separado exige el 100 % de lo que le corresponde. Para compilar, entregar y desplegar cuentan las
+dos juntas, que miden todo el código salvo las migraciones y el generado.
+
+| Tipo | Qué deja fuera, además de lo anterior | Por qué |
+|---|---|---|
+| `UnitTest` | `WebApi`, `Program`, los repositorios, `GestionTurnosDbContext`, `PostgresErrors` e `InfraExtensions` | Necesitan HTTP o PostgreSQL, o solo registran dependencias |
+| `IntegrationTest` | `Dominio`, `ExcelTurnoReader`, `ExcelTurnoWriter` y `ErrorHttp` | Reglas y formato del archivo son de las unitarias; `ErrorHttp` guarda un caso que no llega por HTTP |
 
 ```bash
 cd frontend && npx ng test --watch=false         # en cualquier sistema
