@@ -1,13 +1,13 @@
-import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
+import { appConfig } from './app.config';
 
 describe('App', () => {
   it('muestra el listado de turnos al abrir la aplicación', async () => {
-    // Arrange
+    // Arrange: los proveedores con los que arranca, con la red simulada
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [...appConfig.providers, provideHttpClientTesting()],
     });
     const fixture = TestBed.createComponent(App);
 
