@@ -29,6 +29,8 @@
 | [2026.12.13-000016 Fronteras en el dominio](2026.12.13-000016-fronteras-en-dominio.md) | Aceptado |
 | [2026.12.13-000017 Coincidencia con festivo](2026.12.13-000017-coincidencia-con-festivo.md) | Aceptado |
 | [2026.12.13-000018 API de festivos](2026.12.13-000018-api-de-festivos.md) | Aceptado |
+| [2026.12.13-000019 Regla del boy scout](2026.12.13-000019-regla-boy-scout.md) | Aceptado |
+| [2026.12.13-000020 Pantalla de turnos](2026.12.13-000020-pantalla-de-turnos.md) | Aceptado |
 
 ## Decisiones pendientes
 
