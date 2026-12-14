@@ -15,8 +15,11 @@ festivo en el listado. La interfaz Angular permite administrar los turnos. Todo 
 Solo hace falta un motor de contenedores con Compose. Desde la raíz del repositorio:
 
 ```bash
-docker-compose up
+docker compose up
 ```
+
+Es el equivalente actual del `docker-compose up` del enunciado: desde Compose v2 el comando se escribe con
+espacio. El archivo sigue siendo `docker-compose.yml`.
 
 | Qué | Dirección |
 |---|---|
@@ -35,7 +38,8 @@ systemctl --user start podman.socket
 podman compose up
 ```
 
-`podman compose` delega en `docker compose`. No se ha probado con Docker ni con `podman-compose`.
+`podman compose` delega en `docker compose`. El arranque se ha probado también con Docker Engine 29.1.3 en
+WSL2, con `docker compose up`. No se ha probado con `podman-compose`.
 
 ### Certificado
 
@@ -79,8 +83,8 @@ ignora `.env`. Tiene tres límites:
   también en la base de datos o borra el volumen, que elimina los datos:
 
   ```bash
-  docker-compose exec db psql -U gestor -d gestion_turnos -c "ALTER USER gestor PASSWORD 'la-nueva'"
-  docker-compose down --volumes
+  docker compose exec db psql -U gestor -d gestion_turnos -c "ALTER USER gestor PASSWORD 'la-nueva'"
+  docker compose down --volumes
   ```
 
 - No uses `;`: rompe la cadena de conexión.
@@ -98,7 +102,7 @@ pwsh scripts/deploy.ps1        # Windows
 Primero ejecutan las pruebas en contenedores y, si alguna falla o la cobertura no llega al 100 %, terminan
 con error sin tocar lo que esté en marcha. No hay opción para saltarlas. Después reconstruyen las imágenes,
 levantan los contenedores y terminan con error si alguno no queda sano. Con Podman indican a las pruebas su
-socket si `CONTAINER_SOCKET` no está definida. `docker-compose up` no ejecuta pruebas.
+socket si `CONTAINER_SOCKET` no está definida. `docker compose up` no ejecuta pruebas.
 
 `deploy.ps1` usa Docker o Podman de Windows y, si no hay ninguno, Podman en WSL; con `-Distro` se elige la
 distribución. `deploy.sh` se ha probado en WSL, no en macOS.
@@ -108,9 +112,9 @@ distribución. `deploy.sh` se ha probado en WSL, no en macOS.
 ### En su contenedor
 
 ```bash
-docker-compose up api                      # API, base de datos y certificado
-docker-compose up certs                    # una vez, si no existe el certificado
-docker-compose up --no-deps web            # solo la interfaz; sin API muestra el error de carga
+docker compose up api                      # API, base de datos y certificado
+docker compose up certs                    # una vez, si no existe el certificado
+docker compose up --no-deps web            # solo la interfaz; sin API muestra el error de carga
 ```
 
 La interfaz llama a la API de `API_URL`, por defecto `https://api:5001`. Para apuntarla a otra que ya esté en
@@ -122,7 +126,7 @@ refiere al propio contenedor.
 Hacen falta el SDK de .NET 9 y Node (probado con 26.12.1).
 
 ```bash
-docker-compose up -d db certs                 # base de datos y certificado
+docker compose up -d db certs                 # base de datos y certificado
 dotnet run --project backend/GestionTurnos    # API: https://localhost:5001/swagger
 cd frontend && npm ci && npm start            # interfaz: https://localhost:4200
 ```
@@ -133,8 +137,8 @@ contenedores `api` y `web`, así que no pueden estar en marcha a la vez.
 ### Pruebas automatizadas en contenedores
 
 ```bash
-docker-compose run --build --rm frontend-tests
-docker-compose run --build --rm backend-tests
+docker compose run --build --rm frontend-tests
+docker compose run --build --rm backend-tests
 ```
 
 Los dos miden la cobertura y terminan con error si no llega al 100 %. Las de integración crean su PostgreSQL
