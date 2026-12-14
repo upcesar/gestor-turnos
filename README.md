@@ -195,12 +195,21 @@ impide arrancar.
 
 Con el SDK y Node instalados. Sin ellos, ver las pruebas en contenedores.
 
-```bash
-bash backend/coverage.sh                         # unitarias, de arquitectura y de integración
-(cd frontend && npx ng test --watch=false)
+```powershell
+# Windows, con PowerShell 7
+pwsh backend/coverage.ps1                        # unitarias, de arquitectura y de integración
 ```
 
-En Windows, `coverage.sh` se ejecuta con Git Bash. `dotnet test` sigue sirviendo para probar sin medir.
+```bash
+# Linux y macOS
+bash backend/coverage.sh
+```
+
+```bash
+cd frontend && npx ng test --watch=false         # en cualquier sistema
+```
+
+`dotnet test` sigue sirviendo para probar la API sin medir.
 
 Las de integración levantan su propio PostgreSQL con Testcontainers, así que necesitan el motor de
 contenedores. No se han probado con Docker. Ninguna prueba llama a la API de festivos real.
@@ -213,13 +222,13 @@ podman system service --time=0 tcp://127.0.0.1:2375
 ```
 
 Esa API no tiene autenticación: cualquier proceso del equipo puede usarla mientras está abierta. Después,
-en Git Bash:
+en PowerShell:
 
-```bash
-export DOCKER_HOST=tcp://127.0.0.1:2375
-export TESTCONTAINERS_RYUK_DISABLED=true       # Ryuk no arranca en Podman sin privilegios
-export TESTCONTAINERS_HOST_OVERRIDE=localhost  # los puertos publicados no responden en 127.0.0.1
-bash backend/coverage.sh
+```powershell
+$env:DOCKER_HOST = "tcp://127.0.0.1:2375"
+$env:TESTCONTAINERS_RYUK_DISABLED = "true"       # Ryuk no arranca en Podman sin privilegios
+$env:TESTCONTAINERS_HOST_OVERRIDE = "localhost"  # los puertos publicados no responden en 127.0.0.1
+pwsh backend/coverage.ps1
 ```
 
 ### Cobertura
@@ -228,8 +237,9 @@ Se exige el 100 % de líneas y ramas, y en la interfaz también de funciones y s
 ([ADR 000026](docs/adr/2026.12.14-000026-cobertura-exigida.md)). La cifra no mide la calidad de las pruebas:
 cada una comprueba un comportamiento y lo nombra.
 
-- **API:** `coverage.sh` une con `coverlet.msbuild` las unitarias y las de integración, rama a rama, y deja
-  los informes en `backend/TestResults/coverage`. Excluye las migraciones y el código generado.
+- **API:** `coverage.ps1` y `coverage.sh` unen con `coverlet.msbuild` las unitarias y las de integración,
+  rama a rama, y dejan los informes en `backend/TestResults/coverage`. Excluyen las migraciones y el código
+  generado.
 - **Interfaz:** `ng test` mide todos los `.ts` de `src`, tengan pruebas o no. Excluye `main.ts` y las
   propias pruebas (`angular.json`).
 
@@ -319,6 +329,7 @@ Sobre los contenedores:
 Sobre la cobertura:
 
 - Se exige el 100 % al compilar y al desplegar, sin opción para saltarlo.
+- Hay un script por sistema: `coverage.ps1` en Windows y `coverage.sh` en Linux, macOS y el contenedor.
 
 ### Ambigüedades por confirmar
 

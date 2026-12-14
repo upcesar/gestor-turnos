@@ -10,11 +10,11 @@ Ejecuta los cuatro comandos, en este orden, aunque uno falle:
 | Comando | Dónde |
 |---|---|
 | `dotnet build` | Carpeta de la solución |
-| `bash coverage.sh` | Carpeta de la solución |
+| `pwsh coverage.ps1` en Windows; `bash coverage.sh` en Linux y macOS | Carpeta de la solución |
 | `npx ng build` | Carpeta de `angular.json` |
 | `npx ng test --watch=false` | Carpeta de `angular.json` |
 
-`coverage.sh` y `ng test` ejecutan las pruebas midiendo la cobertura y fallan si no llega al 100 %
+El script de cobertura y `ng test` ejecutan las pruebas midiendo la cobertura y fallan si no llega al 100 %
 ([ADR 000026](../../../docs/adr/2026.12.14-000026-cobertura-exigida.md)).
 
 ## Informe
