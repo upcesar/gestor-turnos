@@ -45,6 +45,7 @@
 | [2026.12.14-000032 Ajustes de la constitución](2026.12.14-000032-ajustes-de-la-constitucion.md) | Aceptado |
 | [2026.12.14-000033 Excepciones que se silencian](2026.12.14-000033-excepciones-que-se-silencian.md) | Aceptado |
 | [2026.12.14-000034 Aprobar los ajustes de la constitución](2026.12.14-000034-aprobar-los-ajustes.md) | Aceptado |
+| [2026.12.14-000035 Longitudes máximas y datos ilegibles](2026.12.14-000035-longitudes-y-datos-ilegibles.md) | Aceptado |
 
 ## Decisiones pendientes
 

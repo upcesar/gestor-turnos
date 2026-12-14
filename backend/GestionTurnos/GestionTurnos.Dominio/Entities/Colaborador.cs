@@ -6,6 +6,11 @@ namespace GestionTurnos.Dominio.Entities;
 /// <summary>Persona con nombre, email y país a la que se asignan turnos.</summary>
 public class Colaborador
 {
+    public const int MaximoDelNombre = 100;
+
+    /// <summary>El máximo de una dirección de correo (ADR 000035).</summary>
+    public const int MaximoDelEmail = 254;
+
     // Para Crear y para la persistencia
     private Colaborador() { }
 
@@ -27,8 +32,12 @@ public class Colaborador
         // Se valida todo antes de asignar, para no dejar al colaborador a medias
         if (string.IsNullOrWhiteSpace(nombre))
             return Invalido("El nombre del colaborador es obligatorio.");
+        if (nombre.Trim().Length > MaximoDelNombre)
+            return Invalido($"El nombre del colaborador no puede superar los {MaximoDelNombre} caracteres.");
 
         var emailLimpio = email.Trim();
+        if (emailLimpio.Length > MaximoDelEmail)
+            return Invalido($"El email del colaborador no puede superar los {MaximoDelEmail} caracteres.");
         if (!MailAddress.TryCreate(emailLimpio, out var direccion) || direccion.Address != emailLimpio)
             return Invalido("El email del colaborador no es válido.");
 

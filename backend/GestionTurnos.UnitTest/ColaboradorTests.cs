@@ -101,4 +101,39 @@ public class ColaboradorTests
         Assert.False(resultado.IsSuccess);
         Assert.Throws<InvalidOperationException>(leer);
     }
+
+    [Theory]
+    [InlineData(100, true)]
+    [InlineData(101, false)]
+    public void El_nombre_de_un_colaborador_admite_hasta_100_caracteres(int longitud, bool admitido)
+    {
+        // Arrange
+        var nombre = new string('a', longitud);
+
+        // Act
+        var resultado = Colaborador.Crear(nombre, "ana@ejemplo.com", "ES");
+
+        // Assert
+        Assert.Equal(admitido, resultado.IsSuccess);
+        if (!admitido)
+            Assert.Equal("El nombre del colaborador no puede superar los 100 caracteres.", resultado.Error!.Message);
+    }
+
+    [Theory]
+    [InlineData(254, true)]
+    [InlineData(255, false)]
+    public void El_email_de_un_colaborador_admite_hasta_254_caracteres(int longitud, bool admitido)
+    {
+        // Arrange
+        const string dominio = "@ejemplo.com";
+        var email = new string('a', longitud - dominio.Length) + dominio;
+
+        // Act
+        var resultado = Colaborador.Crear("Ana", email, "ES");
+
+        // Assert
+        Assert.Equal(admitido, resultado.IsSuccess);
+        if (!admitido)
+            Assert.Equal("El email del colaborador no puede superar los 254 caracteres.", resultado.Error!.Message);
+    }
 }
