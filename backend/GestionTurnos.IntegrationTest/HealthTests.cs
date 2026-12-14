@@ -67,6 +67,20 @@ public class HealthTests : IAsyncLifetime
         Assert.Equal((HttpStatusCode.ServiceUnavailable, "Unhealthy"), salud);
     }
 
+    [Fact]
+    public void Sin_cadena_de_conexion_la_API_no_arranca()
+    {
+        // Arrange
+        _api.Ajustes["ConnectionStrings:GestionTurnos"] = null;
+
+        // Act
+        var error = Record.Exception(() => _api.CreateClient());
+
+        // Assert
+        Assert.Equal(
+            "Falta la cadena de conexión 'GestionTurnos'.", Assert.IsType<InvalidOperationException>(error).Message);
+    }
+
     [Theory]
     [InlineData("Festivos:IntentosAntesDeAbrir", "1")]
     [InlineData("Festivos:TiempoLimiteSegundos", "0")]

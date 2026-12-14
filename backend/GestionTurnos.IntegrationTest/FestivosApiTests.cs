@@ -57,6 +57,20 @@ public class FestivosApiTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Un_festivo_que_no_es_nacional_no_se_senala()
+    {
+        // Arrange
+        _api.Nager.Festivo("ES", new DateOnly(2026, 9, 11), nacional: false);
+        await CrearTurno(await NuevoColaborador(), "2026-09-11", "09:00", "14:00");
+
+        // Act
+        var senales = await Senales();
+
+        // Assert
+        Assert.Equal([false], senales);
+    }
+
+    [Fact]
     public async Task Un_turno_de_noche_coincide_con_el_festivo_del_anio_siguiente()
     {
         // Arrange
