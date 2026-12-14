@@ -15,6 +15,9 @@ public class Turno
     public TimeOnly HoraInicio => TimeOnly.FromDateTime(Inicio);
     public TimeOnly HoraFin => TimeOnly.FromDateTime(Fin);
 
+    /// <summary>El último día que ocupa: terminar a las 00:00 no toca el día siguiente.</summary>
+    public DateOnly UltimaFecha => DateOnly.FromDateTime(Fin.AddTicks(-1));
+
     public static Result<Turno> Crear(
         Guid? colaboradorId, DateOnly? fecha, TimeOnly? horaInicio, TimeOnly? horaFin)
     {
@@ -51,6 +54,9 @@ public class Turno
     /// <summary>ADR 000011: el inicio se incluye y el fin no, así que los contiguos no se solapan.</summary>
     public bool SeSolapaCon(Turno otro) =>
         ColaboradorId == otro.ColaboradorId && Inicio < otro.Fin && otro.Inicio < Fin;
+
+    /// <summary>ADR 000017: basta con ocupar alguna hora del festivo.</summary>
+    public bool CoincideCon(Festivo festivo) => Fecha <= festivo.Fecha && festivo.Fecha <= UltimaFecha;
 
     private static Error Invalido(string mensaje) => new(ErrorType.Validation, mensaje);
 }

@@ -6,8 +6,8 @@ interfaz en Angular.
 ## Estado
 
 La API gestiona el alta, la consulta, la modificación y la baja de colaboradores y de turnos, sin admitir
-turnos solapados de un mismo colaborador, y la importación y exportación de turnos en Excel. La interfaz Angular solo
-muestra un saludo.
+turnos solapados de un mismo colaborador, la importación y exportación de turnos en Excel y la señal de
+festivo en el listado. La interfaz Angular solo muestra un saludo.
 
 ## Cómo ejecutarlo
 
@@ -53,6 +53,24 @@ la fecha y `HH:mm` para las horas. El colaborador debe existir. Se admiten hasta
 importación, ordenado por inicio. Las dos fechas son obligatorias e inclusivas. Una exportación de más de
 10 000 filas no se puede volver a importar de una vez: hay que exportar rangos menores.
 
+## Festivos
+
+`GET /api/turnos` añade a cada turno `coincideConFestivo`: `true`, `false` o `null` si no se sabe. Los
+festivos salen de [Nager.Date](https://nagerholidays.com/api) y se guardan 24 horas en memoria.
+
+La sección `Festivos` de `appsettings.json` se puede cambiar con variables de entorno. Un valor no válido
+impide arrancar.
+
+| Variable de entorno | Valor por defecto | Qué es |
+|---|---|---|
+| `Festivos__BaseUrl` | `https://nagerholidays.com/api/v4/` | Dirección de la API |
+| `Festivos__TiempoLimiteSegundos` | 3 | Límite de cada intento |
+| `Festivos__IntentosAntesDeAbrir` | 3 | Intentos por consulta y fallos que abren el circuito (mínimo 2) |
+| `Festivos__SegundosAbierto` | 30 | Tiempo con el circuito abierto |
+
+`GET /health` responde `Healthy`, `Degraded` (200) si el circuito de festivos está abierto, o `Unhealthy`
+(503) si PostgreSQL no responde.
+
 ## Pruebas
 
 ```bash
@@ -61,7 +79,7 @@ cd frontend && npx ng test --watch=false
 ```
 
 Las de integración levantan su propio PostgreSQL con Testcontainers, así que necesitan el motor de
-contenedores. No se han probado con Docker.
+contenedores. No se han probado con Docker. Ninguna prueba llama a la API de festivos real.
 
 Con Podman sin privilegios en WSL2 y las pruebas lanzadas desde Windows, abre la API de Podman en otra
 terminal de la distribución y ciérrala al terminar:
@@ -138,6 +156,15 @@ Sobre las capas:
 - `Aplicacion` depende solo del dominio y `WebApi` de `Aplicacion`. Solo `Program`, la raíz de composición,
   conoce `Infra`.
 
+Sobre los festivos:
+
+- Un turno coincide si ocupa alguna hora de un festivo, también el de noche que empieza la víspera.
+- Solo cuentan los festivos nacionales de tipo `Public` del país del colaborador.
+- El listado indica sí o no. Si Nager.Date falla o no conoce el país, responde igual e indica que no se sabe.
+- Las llamadas a Nager.Date usan Polly: reintentos y un cortacircuitos configurables.
+- `/health` informa la caída de Nager.Date como `Degraded`, sin marcar la API como caída.
+- Los términos de Nager.Date permiten uso privado o sin ánimo de lucro; el comercial exige patrocinio.
+
 ### Ambigüedades por confirmar
 
 - ¿Hace falta un endpoint para borrar de una vez los turnos de un colaborador? Hoy habría que borrarlos uno
@@ -147,7 +174,6 @@ Sobre las capas:
 
 Todavía sin construir:
 
-- Los festivos de la API externa.
 - Pantallas de la interfaz.
 - Filtros del listado de turnos, zonas horarias, duración máxima y descansos entre turnos.
 - Contenedores para la API y la interfaz.

@@ -8,13 +8,14 @@ namespace GestionTurnos.WebApi;
 [Route("api/turnos")]
 [Produces("application/json")]
 public class TurnosController(
-    TurnoService turnos, ImportacionDeTurnos importacion, ExportacionDeTurnos exportacion) : ControllerBase
+    TurnoService turnos, ListadoDeTurnos listado,
+    ImportacionDeTurnos importacion, ExportacionDeTurnos exportacion) : ControllerBase
 {
     private const string TipoExcel = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
     [HttpGet]
-    public async Task<IEnumerable<TurnoResponse>> Listar(CancellationToken ct) =>
-        (await turnos.ListarAsync(ct)).Select(TurnoResponse.Desde);
+    public async Task<IEnumerable<TurnoListadoResponse>> Listar(CancellationToken ct) =>
+        (await listado.ListarAsync(ct)).Select(TurnoListadoResponse.Desde);
 
     [HttpGet("{id:guid}")]
     [ProducesResponseType<TurnoResponse>(StatusCodes.Status200OK)]
