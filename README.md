@@ -132,6 +132,12 @@ Sobre la exportación a Excel:
 - Las columnas son las de la importación: `Email`, `Fecha`, `HoraInicio` y `HoraFin`.
 - El rango no tiene tamaño máximo.
 
+Sobre las capas:
+
+- Las interfaces de frontera las define el dominio; `Infra` las implementa y solo depende de él.
+- `Aplicacion` depende solo del dominio y `WebApi` de `Aplicacion`. Solo `Program`, la raíz de composición,
+  conoce `Infra`.
+
 ### Ambigüedades por confirmar
 
 - ¿Hace falta un endpoint para borrar de una vez los turnos de un colaborador? Hoy habría que borrarlos uno

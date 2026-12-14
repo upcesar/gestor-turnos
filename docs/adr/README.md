@@ -26,6 +26,7 @@
 | [2026.12.13-000013 Comportamiento de la importación](2026.12.13-000013-comportamiento-importacion.md) | Aceptado |
 | [2026.12.13-000014 ClosedXML para Excel](2026.12.13-000014-closedxml-para-excel.md) | Aceptado |
 | [2026.12.13-000015 Rango de la exportación](2026.12.13-000015-rango-de-exportacion.md) | Aceptado |
+| [2026.12.13-000016 Fronteras en el dominio](2026.12.13-000016-fronteras-en-dominio.md) | Aceptado |
 
 ## Decisiones pendientes
 
