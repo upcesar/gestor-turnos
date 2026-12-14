@@ -142,6 +142,37 @@ public class ImportacionApiTests(ApiFactory api) : IClassFixture<ApiFactory>
     }
 
     [Fact]
+    public async Task Las_filas_sin_email_o_con_un_dato_ilegible_figuran_como_fallidas()
+    {
+        // Arrange
+        var ana = await NuevoColaborador();
+        var archivo = Excel(("", "09:00", "14:00"), (ana.Email, "9 h", "14:00"));
+
+        // Act
+        var informe = await Importar(archivo);
+
+        // Assert
+        Assert.Equal(
+            [new FilaFallida(2, "El email del colaborador es obligatorio."),
+             new FilaFallida(3, "La hora de inicio no tiene un formato válido: usa HH:mm.")],
+            informe.Fallidas);
+    }
+
+    [Fact]
+    public async Task Un_archivo_con_demasiadas_filas_devuelve_400()
+    {
+        // Arrange
+        var fila = ("ana@ejemplo.com", "09:00", "14:00");
+        var contenido = Excel(Enumerable.Repeat(fila, ImportacionDeTurnos.MaximoDeFilas + 1).ToArray());
+
+        // Act
+        var respuesta = await Subir(contenido);
+
+        // Assert
+        await ComprobarProblema(respuesta, "El archivo supera el máximo de 10000 filas.");
+    }
+
+    [Fact]
     public async Task Tras_un_turno_rechazado_por_la_base_de_datos_se_guarda_el_siguiente()
     {
         // Arrange: el primero se guarda sin comprobar antes el solape, como dos altas simultáneas

@@ -139,6 +139,27 @@ public class ImportacionDeTurnosTests
         Assert.Equal(admitido, resultado.IsSuccess);
     }
 
+    [Fact]
+    public async Task Un_archivo_ilegible_se_rechaza_con_el_motivo_de_la_lectura()
+    {
+        // Arrange
+        var motivo = new Error(ErrorType.Validation, "El archivo no es un Excel (.xlsx) válido.");
+        var colaboradores = new ColaboradoresGuardados(_ana);
+        var importacion = new ImportacionDeTurnos(
+            new ReaderQueFalla(motivo), new TurnoService(_turnos, colaboradores), colaboradores);
+
+        // Act
+        var resultado = await importacion.ImportarAsync(Stream.Null, CancellationToken.None);
+
+        // Assert
+        Assert.Equal(motivo, resultado.Error);
+    }
+
+    private sealed class ReaderQueFalla(Error motivo) : ITurnoReader
+    {
+        public Result<List<FilaDeImportacion>> Leer(Stream archivo) => motivo;
+    }
+
     private sealed class ReaderFijo(FilaDeImportacion[] filas) : ITurnoReader
     {
         public Result<List<FilaDeImportacion>> Leer(Stream archivo) => filas.ToList();

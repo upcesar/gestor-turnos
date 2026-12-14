@@ -10,8 +10,8 @@ Lee [la constitución](docs/constitucion.md) (manda sobre planes y skills), [el 
 ## Estructura y comandos
 
 - `backend/`: solución `GestionTurnos.slnx`; el proyecto `GestionTurnos` tiene una carpeta y un namespace por capa.
-  `dotnet build` y `bash coverage.sh` (pruebas con cobertura; las de integración necesitan contenedores; con
-  Podman, ver el README).
+  `dotnet build` y, para las pruebas con cobertura, `pwsh coverage.ps1` en Windows o `bash coverage.sh` en Linux
+  y macOS (las de integración necesitan contenedores; con Podman, ver el README).
 - `frontend/`: Angular. `npx ng build` y `npx ng test --watch=false`.
 - Las pruebas exigen el 100 % de cobertura (ADR 000026).
 - Migraciones, desde `backend/`: `dotnet ef migrations add <Nombre> --project GestionTurnos --output-dir GestionTurnos.Infra/Migrations`.

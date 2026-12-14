@@ -13,7 +13,7 @@
 | Comando | Resultado |
 |---|---|
 | `dotnet build` | |
-| `bash coverage.sh` | |
+| `coverage.ps1` o `coverage.sh` | |
 | `npx ng build` | |
 | `npx ng test` | |
 

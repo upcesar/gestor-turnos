@@ -10,11 +10,12 @@ public class NagerSimulado : HttpMessageHandler
 
     public bool Caida { get; set; }
 
-    public void Festivo(string pais, DateOnly fecha)
+    public void Festivo(string pais, DateOnly fecha, bool nacional = true)
     {
         var clave = $"{pais}/{fecha.Year}";
+        var esNacional = nacional ? "true" : "false";
         var festivo = FormattableString.Invariant(
-            $$"""{"date":"{{fecha:yyyy-MM-dd}}","name":"Festivo","countryCode":"{{pais}}","nationalHoliday":true,"subdivisionCodes":null,"holidayTypes":["Public"]}""");
+            $$"""{"date":"{{fecha:yyyy-MM-dd}}","name":"Festivo","countryCode":"{{pais}}","nationalHoliday":{{esNacional}},"subdivisionCodes":null,"holidayTypes":["Public"]}""");
         _festivos[clave] = _festivos.TryGetValue(clave, out var otros) ? $"{otros},{festivo}" : festivo;
     }
 

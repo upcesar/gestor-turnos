@@ -53,6 +53,21 @@ public class ReglasAlGuardarTests
         Assert.Equal(Rechazo, cambios.Error);
     }
 
+    [Fact]
+    public async Task El_alta_de_un_turno_rechazada_al_guardar_devuelve_la_regla_incumplida()
+    {
+        // Arrange
+        var turno = Turno.Crear(_ana.Id, Dia, new TimeOnly(9, 0), new TimeOnly(14, 0)).Value;
+        var servicio = new TurnoService(new TurnosQueRechazan(turno), new ColaboradoresQueRechazan(_ana));
+
+        // Act
+        var alta = await servicio.CrearAsync(
+            _ana.Id, Dia, new TimeOnly(15, 0), new TimeOnly(18, 0), CancellationToken.None);
+
+        // Assert
+        Assert.Equal(Rechazo, alta.Error);
+    }
+
     private sealed class ColaboradoresQueRechazan(Colaborador existente) : IColaboradorRepository
     {
         public Task<Colaborador?> BuscarAsync(Guid id, CancellationToken ct) =>
@@ -79,7 +94,7 @@ public class ReglasAlGuardarTests
         // Las pruebas no usan el resto
         public Task<IReadOnlyList<Turno>> ListarAsync(CancellationToken ct) => throw new NotSupportedException();
         public Task<IReadOnlyList<Turno>> ListarCandidatosAsync(RangoDeFechas rango, CancellationToken ct) => throw new NotSupportedException();
-        public void Agregar(Turno turno) => throw new NotSupportedException();
+        public void Agregar(Turno turno) { }
         public void Borrar(Turno turno) => throw new NotSupportedException();
     }
 }

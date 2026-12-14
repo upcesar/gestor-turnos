@@ -37,6 +37,7 @@
 | [2026.12.14-000024 Pruebas independientes en contenedores](2026.12.14-000024-pruebas-independientes-contenedores.md) | Aceptado |
 | [2026.12.14-000025 Credenciales de desarrollo](2026.12.14-000025-credenciales-de-desarrollo.md) | Aceptado |
 | [2026.12.14-000026 Cobertura de pruebas exigida](2026.12.14-000026-cobertura-exigida.md) | Aceptado |
+| [2026.12.14-000027 Un script de cobertura por sistema](2026.12.14-000027-cobertura-en-powershell.md) | Aceptado |
 
 ## Decisiones pendientes
 
