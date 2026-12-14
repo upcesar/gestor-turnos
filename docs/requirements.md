@@ -51,4 +51,4 @@ de fallos de la API externa; facilidad de ejecución; frontend funcional y limpi
 | A7 | ¿El email es único? ¿Qué pasa con un email desconocido al importar? | Decidida: es único ([ADR 000007](adr/2026.12.12-000007-email-unico-colaborador.md)); con un email desconocido la fila falla ([ADR 000013](adr/2026.12.13-000013-comportamiento-importacion.md)) |
 | A8 | ¿Se puede borrar un colaborador con turnos? | Decidida: no ([ADR 000012](adr/2026.12.13-000012-borrado-con-turnos.md)) |
 | A9 | ¿Qué muestra el listado si falla la API de festivos? | Abierta |
-| A10 | ¿Son inclusivos los límites del rango de exportación? ¿Se puede exportar sin rango? | Abierta |
+| A10 | ¿Son inclusivos los límites del rango de exportación? ¿Se puede exportar sin rango? | Decidida: inclusivos y obligatorios ([ADR 000015](adr/2026.12.13-000015-rango-de-exportacion.md)) |

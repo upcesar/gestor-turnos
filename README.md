@@ -119,6 +119,13 @@ Sobre la importación desde Excel:
 - Como máximo 1000 filas y 2 MB.
 - Se lee con ClosedXML.
 
+Sobre la exportación a Excel, aún sin implementar:
+
+- Las fechas `desde` y `hasta` son obligatorias e inclusivas.
+- Entra todo turno que ocupe alguna hora del rango, también el de noche que empieza el día anterior.
+- Las columnas son las de la importación: `Email`, `Fecha`, `HoraInicio` y `HoraFin`.
+- El rango no tiene tamaño máximo.
+
 ### Ambigüedades por confirmar
 
 - ¿Hace falta un endpoint para borrar de una vez los turnos de un colaborador? Hoy habría que borrarlos uno
