@@ -27,12 +27,9 @@
 | [2026.12.13-000014 ClosedXML para Excel](2026.12.13-000014-closedxml-para-excel.md) | Aceptado |
 | [2026.12.13-000015 Rango de la exportación](2026.12.13-000015-rango-de-exportacion.md) | Aceptado |
 | [2026.12.13-000016 Fronteras en el dominio](2026.12.13-000016-fronteras-en-dominio.md) | Aceptado |
+| [2026.12.13-000017 Coincidencia con festivo](2026.12.13-000017-coincidencia-con-festivo.md) | Aceptado |
+| [2026.12.13-000018 API de festivos](2026.12.13-000018-api-de-festivos.md) | Aceptado |
 
 ## Decisiones pendientes
 
-Cada una se toma cuando un plan la necesita.
-
-| Id | Decisión | Ambigüedades |
-|---|---|---|
-| P3 | Fecha que cuenta como festivo (el modelo de fecha y hora, en el 000010) | A4 |
-| P6 | API de festivos y sus fallos | A9 |
+No queda ninguna.
